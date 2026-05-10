@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FormLab — 3D Филамент</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- REGION OVERLAY -->
+<div id="regionOverlay">
+  <div class="region-modal">
+    <div class="region-logo">FORMLAB</div>
+    <div class="region-tagline">3D Printing Filament</div>
+    <div class="region-select-title" id="regionSelectTitle">Бүс нутгаа сонгоно уу</div>
+    <div class="region-grid">
+      <button class="region-btn" data-code="MN"><span class="flag">🇲🇳</span>Монгол</button>
+      <button class="region-btn" data-code="US"><span class="flag">🇺🇸</span>USA</button>
+      <button class="region-btn" data-code="CN"><span class="flag">🇨🇳</span>中国</button>
+      <button class="region-btn" data-code="JP"><span class="flag">🇯🇵</span>日本</button>
+      <button class="region-btn" data-code="KR"><span class="flag">🇰🇷</span>한국</button>
+      <button class="region-btn" data-code="RU"><span class="flag">🇷🇺</span>Россия</button>
+      <button class="region-btn" data-code="DE"><span class="flag">🇩🇪</span>Deutschland</button>
+    </div>
+    <button id="regionContinueBtn" data-t="continueBtn">Үргэлжлүүлэх</button>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="index.html" class="nav-logo">FORMLAB</a>
+  <ul class="nav-links">
+    <li><a href="index.html" class="nav-link" data-t="home">Нүүр</a></li>
+    <li><a href="shop.html" class="nav-link" data-t="shop">Дэлгүүр</a></li>
+    <li><a href="bundles.html" class="nav-link" data-t="bundles">Багц</a></li>
+    <li><a href="about.html" class="nav-link" data-t="about">Бидний тухай</a></li>
+    <li><a href="contact.html" class="nav-link" data-t="contact">Холбоо барих</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="nav-region-btn" onclick="showRegionSelector()" data-region-display>🇲🇳 MNT</button>
+    <button class="cart-btn" id="cartToggle" aria-label="Cart">
+      🛒
+      <span class="cart-count">0</span>
+    </button>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html" class="nav-link" data-t="home">Нүүр</a>
+  <a href="shop.html" class="nav-link" data-t="shop">Дэлгүүр</a>
+  <a href="bundles.html" class="nav-link" data-t="bundles">Багц</a>
+  <a href="about.html" class="nav-link" data-t="about">Бидний тухай</a>
+  <a href="contact.html" class="nav-link" data-t="contact">Холбоо барих</a>
+</div>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-content container">
+      <p class="hero-overline">FormLab Mongolia — Est. 2024</p>
+      <h1 class="hero-title">
+        <span data-t="heroTitle">3D Хэвлэлийн<br>Ирээдүй</span>
+      </h1>
+      <p class="hero-desc" data-t="heroSub">Монголын хамгийн дэвшилтэт филамент дэлгүүр</p>
+      <div class="hero-actions">
+        <a href="shop.html" class="btn-primary"><span data-t="shopNow">Одоо худалдан авах</span> →</a>
+        <a href="bundles.html" class="btn-secondary"><span data-t="bundles">Багц</span></a>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <div class="scroll-line"></div>
+      SCROLL
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-section">
+    <div class="marquee-track" id="marqueeTrack">
+      <span class="marquee-item">PLA<span>★</span></span>
+      <span class="marquee-item">PETG<span>★</span></span>
+      <span class="marquee-item">ABS<span>★</span></span>
+      <span class="marquee-item">TPU<span>★</span></span>
+      <span class="marquee-item">NYLON<span>★</span></span>
+      <span class="marquee-item">CARBON FIBER<span>★</span></span>
+      <span class="marquee-item">PC<span>★</span></span>
+      <span class="marquee-item">PEEK<span>★</span></span>
+      <span class="marquee-item">COMPOSITE<span>★</span></span>
+      <span class="marquee-item">SILK<span>★</span></span>
+      <span class="marquee-item">GLOW IN DARK<span>★</span></span>
+      <span class="marquee-item">COLOR CHANGE<span>★</span></span>
+      <!-- duplicate for seamless loop -->
+      <span class="marquee-item">PLA<span>★</span></span>
+      <span class="marquee-item">PETG<span>★</span></span>
+      <span class="marquee-item">ABS<span>★</span></span>
+      <span class="marquee-item">TPU<span>★</span></span>
+      <span class="marquee-item">NYLON<span>★</span></span>
+      <span class="marquee-item">CARBON FIBER<span>★</span></span>
+      <span class="marquee-item">PC<span>★</span></span>
+      <span class="marquee-item">PEEK<span>★</span></span>
+      <span class="marquee-item">COMPOSITE<span>★</span></span>
+      <span class="marquee-item">SILK<span>★</span></span>
+      <span class="marquee-item">GLOW IN DARK<span>★</span></span>
+      <span class="marquee-item">COLOR CHANGE<span>★</span></span>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <section class="stats-strip">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-num">64+</div>
+          <div class="stat-label">Бүтээгдэхүүн</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">12</div>
+          <div class="stat-label">Материалын төрөл</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">7</div>
+          <div class="stat-label">Олон улс</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">500+</div>
+          <div class="stat-label">Хэрэглэгч</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED -->
+  <section class="featured-section">
+    <div class="container">
+      <div class="featured-header">
+        <div>
+          <p class="section-sub" data-t="featured">Онцлох</p>
+          <h2 class="section-title">ШИЛДЭГ<br><span class="text-accent">БҮТЭЭГДЭХҮҮН</span></h2>
+        </div>
+        <a href="shop.html" class="btn-secondary" style="font-size:16px;padding:12px 28px;">Бүгдийг харах →</a>
+      </div>
+      <div class="featured-grid" id="featuredGrid"></div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES STRIP -->
+  <section style="padding:80px 0;background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+    <div class="container">
+      <p class="section-sub" style="text-align:center;">Материалын төрлөөр</p>
+      <h2 class="section-title" style="text-align:center;margin-bottom:48px;">АНГИЛАЛ</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px;">
+        <a href="shop.html?type=PLA" class="cat-card" style="background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:28px 16px;text-align:center;transition:all 0.25s;display:block;">
+          <div style="font-size:40px;margin-bottom:12px;">🟢</div>
+          <div style="font-family:var(--font-display);font-size:24px;color:var(--white);">PLA</div>
+          <div style="font-size:11px;color:var(--text2);margin-top:4px;">Стандарт</div>
+        </a>
+        <a href="shop.html?type=PETG" class="cat-card" style="background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:28px 16px;text-align:center;transition:all 0.25s;display:block;">
+          <div style="font-size:40px;margin-bottom:12px;">🔵</div>
+          <div style="font-family:var(--font-display);font-size:24px;color:var(--white);">PETG</div>
+          <div style="font-size:11px;color:var(--text2);margin-top:4px;">Бат бөх</div>
+        </a>
+        <a href="shop.html?type=ABS" class="cat-card" style="background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:28px 16px;text-align:center;transition:all 0.25s;display:block;">
+          <div style="font-size:40px;margin-bottom:12px;">🔴</div>
+          <div style="font-family:var(--font-display);font-size:24px;color:var(--white);">ABS</div>
+          <div style="font-size:11px;color:var(--text2);margin-top:4px;">Тэсвэртэй</div>
+        </a>
+        <a href="shop.html?type=TPU" class="cat-card" style="background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:28px 16px;text-align:center;transition:all 0.25s;display:block;">
+          <div style="font-size:40px;margin-bottom:12px;">🟣</div>
+          <div style="font-family:var(--font-display);font-size:24px;color:var(--white);">TPU</div>
+          <div style="font-size:11px;color:var(--text2);margin-top:4px;">Зөөлөн</div>
+        </a>
+        <a href="shop.html?type=CF" class="cat-card" style="background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:28px 16px;text-align:center;transition:all 0.25s;display:block;">
+          <div style="font-size:40px;margin-bottom:12px;">⚫</div>
+          <div style="font-family:var(--font-display);font-size:24px;color:var(--white);">CF</div>
+          <div style="font-size:11px;color:var(--text2);margin-top:4px;">Нүүрс</div>
+        </a>
+        <a href="shop.html?type=Special" class="cat-card" style="background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:28px 16px;text-align:center;transition:all 0.25s;display:block;">
+          <div style="font-size:40px;margin-bottom:12px;">✨</div>
+          <div style="font-family:var(--font-display);font-size:24px;color:var(--white);">SPECIAL</div>
+          <div style="font-size:11px;color:var(--text2);margin-top:4px;">Тусгай</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <section style="padding:100px 0;background:radial-gradient(ellipse 80% 80% at 50% 50%, rgba(255,45,32,0.15) 0%, transparent 70%), var(--bg);text-align:center;">
+    <div class="container">
+      <p class="section-sub">Хямдрал</p>
+      <h2 class="section-title" style="margin-bottom:24px;">БАГЦААР АВЧ<br><span class="text-accent">ХЭМНЭ</span></h2>
+      <p style="color:var(--text2);font-size:16px;margin-bottom:40px;max-width:400px;margin-left:auto;margin-right:auto;">Манай тусгай багцуудаас сонгоод 20% хүртэл хэмнэлт авна уу</p>
+      <a href="bundles.html" class="btn-primary">Багц харах →</a>
+    </div>
+  </section>
+</main>
+
+<!-- CART DRAWER -->
+<div id="cartOverlay"></div>
+<div id="cartDrawer">
+  <div class="cart-header">
+    <h2 data-t="cart">Сагс</h2>
+    <button class="cart-close-btn" id="cartClose">✕</button>
+  </div>
+  <div id="cartItemsList"></div>
+  <div class="cart-footer">
+    <div id="cartTotal"></div>
+    <div class="cart-actions">
+      <button class="btn-clear" id="clearCartBtn" data-t="removeAll">Бүгдийг устгах</button>
+      <button class="btn-checkout" data-t="checkout">Захиалах</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="cartToast">
+  <div class="toast-msg"></div>
+  <div class="toast-name"></div>
+  <a href="javascript:void(0)" class="toast-link" onclick="document.getElementById('cartToggle').click()"></a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">FORMLAB</div>
+        <p class="footer-desc">Монголын анхны мэргэжлийн 3D хэвлэлийн филамент дэлгүүр. Чанар, найдвар, хурдтай хүргэлт.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Холбоос</div>
+        <div class="footer-links">
+          <a href="index.html" data-t="home">Нүүр</a>
+          <a href="shop.html" data-t="shop">Дэлгүүр</a>
+          <a href="bundles.html" data-t="bundles">Багц</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Компани</div>
+        <div class="footer-links">
+          <a href="about.html" data-t="about">Бидний тухай</a>
+          <a href="contact.html" data-t="contact">Холбоо барих</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Холбоо барих</div>
+        <div class="footer-links">
+          <a href="mailto:info@formlab.mn">info@formlab.mn</a>
+          <a href="tel:+97699001234">+976 9900-1234</a>
+          <span style="color:var(--text2);font-size:13px;">Улаанбаатар, Монгол</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2024 FormLab Mongolia. Бүх эрх хуулиар хамгаалагдсан.</span>
+      <span style="color:var(--accent);">FORMLAB</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+.cat-card:hover {
+  border-color: var(--accent) !important;
+  transform: translateY(-4px);
+  box-shadow: 0 0 20px rgba(255,45,32,0.2);
+}
+</style>
+
+<script src="app.js"></script>
+<script>
+  // Hamburger toggle
+  document.getElementById('hamburger').addEventListener('click', () => {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  });
+
+  // Render featured products on homepage
+  function renderFeatured() {
+    const featured = PRODUCTS.filter(p => p.featured).slice(0, 8);
+    const grid = document.getElementById('featuredGrid');
+    if (!grid) return;
+    grid.innerHTML = featured.map((p, i) => buildProductCard(p, i)).join('');
+  }
+
+  function buildProductCard(p, i = 0) {
+    const badge = !p.inStock ? `<span class="product-badge badge-out">${t('outOfStock')}</span>` :
+      p.new ? `<span class="product-badge badge-new">NEW</span>` :
+      p.featured ? `<span class="product-badge badge-featured">★</span>` : '';
+    return `
+    <div class="product-card" style="animation-delay:${i * 0.07}s">
+      <div class="product-img-wrap">
+        <div class="product-color-swatch" style="background:${p.colorHex}"></div>
+        ${badge}
+        <img class="product-img" src="${p.img}" alt="${p.name}" loading="lazy" />
+        <button class="product-add-btn" onclick="addToCart(${p.id})" ${!p.inStock ? 'disabled' : ''} title="${t('addToCart')}">+</button>
+      </div>
+      <div class="product-body">
+        <div class="product-type">${p.type}</div>
+        <div class="product-name">${p.name}</div>
+        <div class="product-bottom">
+          <div class="product-price">${formatPrice(p.price)}</div>
+          <div class="product-brand">${p.brand}</div>
+        </div>
+      </div>
+    </div>`;
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    renderFeatured();
+  });
+</script>
+</body>
+</html>

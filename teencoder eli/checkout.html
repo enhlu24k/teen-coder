@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Checkout — Form Lab</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-inner">
+      <a href="index.html" class="brand">Form<span>Lab</span></a>
+      <nav class="nav">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div style="width:120px;"></div>
+    </div>
+  </header>
+
+  <div class="page-hero" style="padding:2rem;">
+    <h1>Checkout</h1>
+    <p>Almost there — fill in your details below</p>
+  </div>
+
+  <section class="checkout-section">
+    <div class="checkout-grid">
+
+      <div class="checkout-form-box" id="checkout-form-box">
+        <h2>Delivery Details</h2>
+        <form onsubmit="placeOrder(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label>First Name</label>
+              <input type="text" placeholder="John" required />
+            </div>
+            <div class="form-group">
+              <label>Last Name</label>
+              <input type="text" placeholder="Doe" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" placeholder="john@example.com" required />
+          </div>
+          <div class="form-group">
+            <label>Address</label>
+            <input type="text" placeholder="123 Main Street" required />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>City</label>
+              <input type="text" placeholder="New York" required />
+            </div>
+            <div class="form-group">
+              <label>Postcode</label>
+              <input type="text" placeholder="10001" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Country</label>
+            <select>
+              <option>United States</option>
+              <option>United Kingdom</option>
+              <option>Canada</option>
+              <option>Australia</option>
+              <option>Germany</option>
+              <option>France</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <h2 style="margin-top:2rem;">Payment</h2>
+          <div class="form-group">
+            <label>Card Number</label>
+            <input type="text" placeholder="1234 5678 9012 3456" maxlength="19" oninput="formatCard(this)" required />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Expiry</label>
+              <input type="text" placeholder="MM/YY" maxlength="5" oninput="formatExpiry(this)" required />
+            </div>
+            <div class="form-group">
+              <label>CVV</label>
+              <input type="text" placeholder="123" maxlength="3" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Name on Card</label>
+            <input type="text" placeholder="John Doe" required />
+          </div>
+          <button type="submit" class="btn-primary" style="width:100%;justify-content:center;margin-top:1.5rem;font-size:1rem;padding:1rem;">
+            Place Order
+          </button>
+        </form>
+      </div>
+
+      <div class="order-summary">
+        <h2>Order Summary</h2>
+        <div id="summary-items"></div>
+        <div class="summary-divider"></div>
+        <div class="summary-row"><span>Subtotal</span><span id="summary-subtotal">$0.00</span></div>
+        <div class="summary-row"><span>Shipping</span><span id="summary-shipping">$0.00</span></div>
+        <div class="summary-row total-row"><span>Total</span><span id="summary-total">$0.00</span></div>
+        <div class="secure-badge">🔒 Secure checkout — SSL encrypted</div>
+      </div>
+    </div>
+
+    <div class="order-success" id="order-success">
+      <div class="success-icon big">✓</div>
+      <h2>Order Placed!</h2>
+      <p>Thank you for your order. You'll receive a confirmation email shortly.</p>
+      <p class="order-num">Order #<strong id="order-number"></strong></p>
+      <a href="index.html" class="btn-primary" style="margin-top:2rem;display:inline-flex;">Back to Home</a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="brand">Form<span>Lab</span></a>
+        <p>Premium 3D printer filaments for makers worldwide.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Help</h4>
+        <ul>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="contact.html">Returns</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom"><p>© 2026 Form Lab. All rights reserved.</p></div>
+  </footer>
+
+  <script src="cart.js"></script>
+  <script>
+    function renderSummary() {
+      const cart = getCart();
+      const items = document.getElementById('summary-items');
+      if (cart.length === 0) {
+        items.innerHTML = '<p style="color:#888;font-size:14px;">No items in cart. <a href="shop.html">Go shopping</a></p>';
+      } else {
+        items.innerHTML = cart.map(item => `
+          <div class="summary-item">
+            <img src="${item.img}" alt="${item.name}" />
+            <div class="summary-item-info"><span>${item.name}</span></div>
+            <span>$${item.price.toFixed(2)}</span>
+          </div>
+        `).join('');
+      }
+      const subtotal = cart.reduce((s, i) => s + i.price, 0);
+      const shipping = subtotal >= 50 ? 0 : 5.99;
+      document.getElementById('summary-subtotal').textContent = '$' + subtotal.toFixed(2);
+      document.getElementById('summary-shipping').textContent = shipping === 0 ? 'FREE' : '$' + shipping.toFixed(2);
+      document.getElementById('summary-total').textContent = '$' + (subtotal + shipping).toFixed(2);
+    }
+
+    function placeOrder(e) {
+      e.preventDefault();
+      const orderNum = 'FL' + Math.floor(100000 + Math.random() * 900000);
+      document.getElementById('order-number').textContent = orderNum;
+      document.getElementById('checkout-form-box').style.display = 'none';
+      document.querySelector('.order-summary').style.display = 'none';
+      document.getElementById('order-success').style.display = 'flex';
+      clearCart();
+    }
+
+    function formatCard(input) {
+      let v = input.value.replace(/\D/g, '').substring(0, 16);
+      input.value = v.replace(/(.{4})/g, '$1 ').trim();
+    }
+
+    function formatExpiry(input) {
+      let v = input.value.replace(/\D/g, '').substring(0, 4);
+      if (v.length >= 2) v = v.substring(0, 2) + '/' + v.substring(2);
+      input.value = v;
+    }
+
+    renderSummary();
+  </script>
+</body>
+</html>

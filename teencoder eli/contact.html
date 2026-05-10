@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FormLab — Холбоо барих</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- REGION OVERLAY -->
+<div id="regionOverlay">
+  <div class="region-modal">
+    <div class="region-logo">FORMLAB</div>
+    <div class="region-tagline">3D Printing Filament</div>
+    <div class="region-select-title" data-t="selectRegion">Бүс нутгаа сонгоно уу</div>
+    <div class="region-grid">
+      <button class="region-btn" data-code="MN"><span class="flag">🇲🇳</span>Монгол</button>
+      <button class="region-btn" data-code="US"><span class="flag">🇺🇸</span>USA</button>
+      <button class="region-btn" data-code="CN"><span class="flag">🇨🇳</span>中国</button>
+      <button class="region-btn" data-code="JP"><span class="flag">🇯🇵</span>日本</button>
+      <button class="region-btn" data-code="KR"><span class="flag">🇰🇷</span>한국</button>
+      <button class="region-btn" data-code="RU"><span class="flag">🇷🇺</span>Россия</button>
+      <button class="region-btn" data-code="DE"><span class="flag">🇩🇪</span>Deutschland</button>
+    </div>
+    <button id="regionContinueBtn" data-t="continueBtn">Үргэлжлүүлэх</button>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="index.html" class="nav-logo">FORMLAB</a>
+  <ul class="nav-links">
+    <li><a href="index.html" class="nav-link" data-t="home">Нүүр</a></li>
+    <li><a href="shop.html" class="nav-link" data-t="shop">Дэлгүүр</a></li>
+    <li><a href="bundles.html" class="nav-link" data-t="bundles">Багц</a></li>
+    <li><a href="about.html" class="nav-link" data-t="about">Бидний тухай</a></li>
+    <li><a href="contact.html" class="nav-link" data-t="contact">Холбоо барих</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="nav-region-btn" onclick="showRegionSelector()" data-region-display>🇲🇳 MNT</button>
+    <button class="cart-btn" id="cartToggle">🛒<span class="cart-count">0</span></button>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html" class="nav-link" data-t="home">Нүүр</a>
+  <a href="shop.html" class="nav-link" data-t="shop">Дэлгүүр</a>
+  <a href="bundles.html" class="nav-link" data-t="bundles">Багц</a>
+  <a href="about.html" class="nav-link" data-t="about">Бидний тухай</a>
+  <a href="contact.html" class="nav-link" data-t="contact">Холбоо барих</a>
+</div>
+
+<main>
+  <!-- PAGE HEADER -->
+  <div style="background:var(--bg2);border-bottom:1px solid var(--border);padding:80px 0 48px;position:relative;overflow:hidden;">
+    <div style="position:absolute;font-family:var(--font-display);font-size:220px;color:rgba(255,255,255,0.02);right:-10px;top:50%;transform:translateY(-50%);letter-spacing:-8px;pointer-events:none;">CONTACT</div>
+    <div class="container">
+      <p class="section-sub" style="margin-bottom:8px;" data-t="contact">Холбоо барих</p>
+      <h1 class="section-title">БИДЭНТЭЙ<br><span class="text-accent">ХОЛБОГДООРОЙ</span></h1>
+    </div>
+  </div>
+
+  <!-- CONTACT SECTION -->
+  <section class="contact-section">
+    <div class="container">
+      <div class="contact-grid">
+
+        <!-- FORM -->
+        <div>
+          <p class="section-sub" style="margin-bottom:16px;">Мессеж илгээх</p>
+          <div class="contact-form" id="contactForm">
+            <div class="form-group">
+              <label class="form-label">Нэр</label>
+              <input type="text" class="form-input" placeholder="Таны нэр" id="contactName" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">И-мэйл</label>
+              <input type="email" class="form-input" placeholder="email@example.com" id="contactEmail" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Утасны дугаар</label>
+              <input type="tel" class="form-input" placeholder="+976 9900-0000" id="contactPhone" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Сэдэв</label>
+              <select class="form-input" id="contactSubject" style="cursor:pointer;">
+                <option value="">Сэдэв сонгоно уу</option>
+                <option value="order">Захиалга</option>
+                <option value="product">Бүтээгдэхүүний асуулт</option>
+                <option value="wholesale">Бөөний худалдаа</option>
+                <option value="support">Техникийн тусламж</option>
+                <option value="other">Бусад</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Мессеж</label>
+              <textarea class="form-textarea" placeholder="Таны мессеж..." id="contactMessage"></textarea>
+            </div>
+            <button class="form-submit" onclick="submitForm()">ИЛГЭЭХ →</button>
+            <div id="formSuccess" style="display:none;background:rgba(67,160,71,0.15);border:1px solid #43a047;border-radius:4px;padding:16px;color:#81c784;font-size:14px;text-align:center;">
+              ✅ Таны мессеж амжилттай илгээгдлээ! Бид удахгүй холбогдох болно.
+            </div>
+          </div>
+        </div>
+
+        <!-- INFO -->
+        <div class="contact-info">
+          <p class="section-sub" style="margin-bottom:24px;">Холбоо барих мэдээлэл</p>
+
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <div>
+              <div class="contact-item-label">Хаяг</div>
+              <div class="contact-item-value">Улаанбаатар хот,<br>Сүхбаатар дүүрэг,<br>Энхтайваны өргөн чөлөө 11</div>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon">📞</div>
+            <div>
+              <div class="contact-item-label">Утас</div>
+              <div class="contact-item-value"><a href="tel:+97699001234">+976 9900-1234</a></div>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon">✉️</div>
+            <div>
+              <div class="contact-item-label">И-мэйл</div>
+              <div class="contact-item-value"><a href="mailto:info@formlab.mn">info@formlab.mn</a></div>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon">🕐</div>
+            <div>
+              <div class="contact-item-label">Ажлын цаг</div>
+              <div class="contact-item-value">Даваа – Баасан: 09:00 – 18:00<br>Бямба: 10:00 – 15:00<br><span style="color:var(--text3);font-size:13px;">Ням: Амарна</span></div>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon">💬</div>
+            <div>
+              <div class="contact-item-label">Сошиал медиа</div>
+              <div class="contact-item-value" style="display:flex;gap:16px;margin-top:8px;flex-wrap:wrap;">
+                <a href="#" style="background:var(--bg3);border:1px solid var(--border);border-radius:4px;padding:8px 16px;font-size:13px;transition:all 0.25s;display:inline-block;" onmouseover="this.style.borderColor='var(--accent)';this.style.color='var(--accent)'" onmouseout="this.style.borderColor='var(--border)';this.style.color='inherit'">Facebook</a>
+                <a href="#" style="background:var(--bg3);border:1px solid var(--border);border-radius:4px;padding:8px 16px;font-size:13px;transition:all 0.25s;display:inline-block;" onmouseover="this.style.borderColor='var(--accent)';this.style.color='var(--accent)'" onmouseout="this.style.borderColor='var(--border)';this.style.color='inherit'">Instagram</a>
+                <a href="#" style="background:var(--bg3);border:1px solid var(--border);border-radius:4px;padding:8px 16px;font-size:13px;transition:all 0.25s;display:inline-block;" onmouseover="this.style.borderColor='var(--accent)';this.style.color='var(--accent)'" onmouseout="this.style.borderColor='var(--border)';this.style.color='inherit'">YouTube</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- MAP PLACEHOLDER -->
+          <div class="map-placeholder">
+            🗺️
+            <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-60%);text-align:center;">
+              <div style="font-size:40px;margin-bottom:8px;">📍</div>
+              <div style="font-family:var(--font-display);font-size:18px;color:var(--accent);">FORMLAB</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section style="padding:80px 0;background:var(--bg2);border-top:1px solid var(--border);">
+    <div class="container">
+      <p class="section-sub" style="text-align:center;margin-bottom:8px;">Түгээмэл асуулт</p>
+      <h2 class="section-title" style="text-align:center;margin-bottom:48px;">FAQ</h2>
+      <div style="max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:12px;" id="faqList"></div>
+    </div>
+  </section>
+</main>
+
+<!-- CART DRAWER -->
+<div id="cartOverlay"></div>
+<div id="cartDrawer">
+  <div class="cart-header">
+    <h2 data-t="cart">Сагс</h2>
+    <button class="cart-close-btn" id="cartClose">✕</button>
+  </div>
+  <div id="cartItemsList"></div>
+  <div class="cart-footer">
+    <div id="cartTotal"></div>
+    <div class="cart-actions">
+      <button class="btn-clear" id="clearCartBtn" data-t="removeAll">Бүгдийг устгах</button>
+      <button class="btn-checkout" data-t="checkout">Захиалах</button>
+    </div>
+  </div>
+</div>
+<div id="cartToast">
+  <div class="toast-msg"></div>
+  <div class="toast-name"></div>
+  <a href="javascript:void(0)" class="toast-link" onclick="document.getElementById('cartToggle').click()"></a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">FORMLAB</div>
+        <p class="footer-desc">Монголын анхны мэргэжлийн 3D хэвлэлийн филамент дэлгүүр. Чанар, найдвар, хурдтай хүргэлт.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Холбоос</div>
+        <div class="footer-links">
+          <a href="index.html" data-t="home">Нүүр</a>
+          <a href="shop.html" data-t="shop">Дэлгүүр</a>
+          <a href="bundles.html" data-t="bundles">Багц</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Компани</div>
+        <div class="footer-links">
+          <a href="about.html" data-t="about">Бидний тухай</a>
+          <a href="contact.html" data-t="contact">Холбоо барих</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Холбоо барих</div>
+        <div class="footer-links">
+          <a href="mailto:info@formlab.mn">info@formlab.mn</a>
+          <a href="tel:+97699001234">+976 9900-1234</a>
+          <span style="color:var(--text2);font-size:13px;">Улаанбаатар, Монгол</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2024 FormLab Mongolia. Бүх эрх хуулиар хамгаалагдсан.</span>
+      <span style="color:var(--accent);">FORMLAB</span>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+<script>
+  document.getElementById('hamburger').addEventListener('click', () => {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  });
+
+  function submitForm() {
+    const name = document.getElementById('contactName').value.trim();
+    const email = document.getElementById('contactEmail').value.trim();
+    const message = document.getElementById('contactMessage').value.trim();
+    if (!name || !email || !message) {
+      alert('Нэр, и-мэйл болон мессежээ бөглөнө үү.');
+      return;
+    }
+    document.getElementById('contactName').value = '';
+    document.getElementById('contactEmail').value = '';
+    document.getElementById('contactPhone').value = '';
+    document.getElementById('contactSubject').value = '';
+    document.getElementById('contactMessage').value = '';
+    document.getElementById('formSuccess').style.display = 'block';
+    setTimeout(() => { document.getElementById('formSuccess').style.display = 'none'; }, 5000);
+  }
+
+  // FAQ accordion
+  const FAQS = [
+    { q: 'Хэвлэлийн утасны диаметр ямар байдаг вэ?', a: 'Бидний бүх бүтээгдэхүүн стандарт 1.75мм диаметртэй. Зарим тусгай материалд 2.85мм-ийн хувилбар бас бий.' },
+    { q: 'Хүргэлт хэр хурдан хийгддэг вэ?', a: 'Улаанбаатар хот дотор 24 цагт хүргэнэ. Аймаг, сум руу 3-5 ажлын өдрийн дотор хүргэгдэнэ.' },
+    { q: 'Бөөний захиалга авдаг уу?', a: 'Тийм, 10+ бөхтэй захиалгад тусгай хямдрал үзүүлдэг. info@formlab.mn хаягт холбогдоно уу.' },
+    { q: 'Буцааж авах бодлого ямар байдаг вэ?', a: 'Хаалт нээгдээгүй, гэмтэлгүй бүтээгдэхүүнийг 7 хоногийн дотор буцааж авдаг. Буцаах хүргэлтийн зардлыг бид хариуцна.' },
+    { q: 'Ямар принтерт тохирох вэ?', a: 'FDM/FFF технологийн бүх ерөнхий принтерт тохирно. Bambu Lab, Prusa, Creality, Ender цувааны машинуудад маш сайн ажиллана.' },
+    { q: 'Онлайн төлбөр хийж болох уу?', a: 'Тийм. QPay, SocialPay, банкны карт болон 7 олон улсын валютаар төлбөр хийх боломжтой.' },
+  ];
+
+  const faqList = document.getElementById('faqList');
+  FAQS.forEach((faq, i) => {
+    const item = document.createElement('div');
+    item.style.cssText = 'background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;';
+    item.innerHTML = `
+      <button onclick="toggleFaq(this)" style="width:100%;text-align:left;background:none;border:none;padding:20px 24px;color:var(--text);font-family:var(--font-body);font-size:15px;font-weight:600;display:flex;justify-content:space-between;align-items:center;cursor:pointer;gap:16px;">
+        <span>${faq.q}</span>
+        <span class="faq-icon" style="color:var(--accent);font-size:20px;flex-shrink:0;transition:transform 0.3s;">+</span>
+      </button>
+      <div class="faq-body" style="max-height:0;overflow:hidden;transition:max-height 0.35s cubic-bezier(0.4,0,0.2,1);">
+        <div style="padding:0 24px 20px;color:var(--text2);font-size:14px;line-height:1.7;">${faq.a}</div>
+      </div>`;
+    faqList.appendChild(item);
+  });
+
+  function toggleFaq(btn) {
+    const body = btn.nextElementSibling;
+    const icon = btn.querySelector('.faq-icon');
+    const isOpen = body.style.maxHeight !== '0px' && body.style.maxHeight !== '';
+    // Close all
+    document.querySelectorAll('.faq-body').forEach(b => b.style.maxHeight = '0px');
+    document.querySelectorAll('.faq-icon').forEach(ic => { ic.textContent = '+'; ic.style.transform = ''; });
+    if (!isOpen) {
+      body.style.maxHeight = body.scrollHeight + 'px';
+      icon.textContent = '−';
+      icon.style.transform = 'rotate(180deg)';
+    }
+  }
+</script>
+</body>
+</html>

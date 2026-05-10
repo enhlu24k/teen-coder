@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FormLab — Дэлгүүр</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- REGION OVERLAY -->
+<div id="regionOverlay">
+  <div class="region-modal">
+    <div class="region-logo">FORMLAB</div>
+    <div class="region-tagline">3D Printing Filament</div>
+    <div class="region-select-title" data-t="selectRegion">Бүс нутгаа сонгоно уу</div>
+    <div class="region-grid">
+      <button class="region-btn" data-code="MN"><span class="flag">🇲🇳</span>Монгол</button>
+      <button class="region-btn" data-code="US"><span class="flag">🇺🇸</span>USA</button>
+      <button class="region-btn" data-code="CN"><span class="flag">🇨🇳</span>中国</button>
+      <button class="region-btn" data-code="JP"><span class="flag">🇯🇵</span>日本</button>
+      <button class="region-btn" data-code="KR"><span class="flag">🇰🇷</span>한국</button>
+      <button class="region-btn" data-code="RU"><span class="flag">🇷🇺</span>Россия</button>
+      <button class="region-btn" data-code="DE"><span class="flag">🇩🇪</span>Deutschland</button>
+    </div>
+    <button id="regionContinueBtn" data-t="continueBtn">Үргэлжлүүлэх</button>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="index.html" class="nav-logo">FORMLAB</a>
+  <ul class="nav-links">
+    <li><a href="index.html" class="nav-link" data-t="home">Нүүр</a></li>
+    <li><a href="shop.html" class="nav-link" data-t="shop">Дэлгүүр</a></li>
+    <li><a href="bundles.html" class="nav-link" data-t="bundles">Багц</a></li>
+    <li><a href="about.html" class="nav-link" data-t="about">Бидний тухай</a></li>
+    <li><a href="contact.html" class="nav-link" data-t="contact">Холбоо барих</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="nav-region-btn" onclick="showRegionSelector()" data-region-display>🇲🇳 MNT</button>
+    <button class="cart-btn" id="cartToggle" aria-label="Cart">
+      🛒<span class="cart-count">0</span>
+    </button>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html" class="nav-link" data-t="home">Нүүр</a>
+  <a href="shop.html" class="nav-link" data-t="shop">Дэлгүүр</a>
+  <a href="bundles.html" class="nav-link" data-t="bundles">Багц</a>
+  <a href="about.html" class="nav-link" data-t="about">Бидний тухай</a>
+  <a href="contact.html" class="nav-link" data-t="contact">Холбоо барих</a>
+</div>
+
+<main>
+  <!-- SHOP HERO -->
+  <div class="shop-hero">
+    <div class="container">
+      <p class="section-sub" data-t="shop">Дэлгүүр</p>
+      <h1 class="section-title">БҮТЭЭГДЭХҮҮН<br><span class="text-accent">КАТАЛОГ</span></h1>
+    </div>
+  </div>
+
+  <!-- SHOP LAYOUT -->
+  <div class="container">
+    <div class="shop-layout">
+      <!-- SIDEBAR FILTERS -->
+      <aside class="shop-sidebar">
+        <div class="filter-group">
+          <div class="filter-title" data-t="filter">Шүүлт</div>
+          <div class="filter-buttons" id="typeFilters">
+            <button class="filter-btn active" data-type="all" data-t="allTypes">Бүх төрөл</button>
+            <button class="filter-btn" data-type="PLA">PLA</button>
+            <button class="filter-btn" data-type="PLA+">PLA+</button>
+            <button class="filter-btn" data-type="PETG">PETG</button>
+            <button class="filter-btn" data-type="ABS">ABS</button>
+            <button class="filter-btn" data-type="TPU">TPU</button>
+            <button class="filter-btn" data-type="ASA">ASA</button>
+            <button class="filter-btn" data-type="Nylon">Nylon</button>
+            <button class="filter-btn" data-type="CF">Carbon Fiber</button>
+            <button class="filter-btn" data-type="PC">PC</button>
+            <button class="filter-btn" data-type="PEEK">PEEK</button>
+            <button class="filter-btn" data-type="Composite">Composite</button>
+            <button class="filter-btn" data-type="Special">Special</button>
+            <button class="filter-btn" data-type="HIPS">HIPS</button>
+            <button class="filter-btn" data-type="PVA">PVA</button>
+          </div>
+        </div>
+
+        <hr class="divider" style="margin:24px 0;" />
+
+        <div class="filter-group">
+          <div class="filter-title">Брэнд</div>
+          <div id="brandFilters">
+            <button class="filter-btn active" data-brand="all" data-t="allBrands">Бүх брэнд</button>
+            <button class="filter-btn" data-brand="FormLab">FormLab</button>
+            <button class="filter-btn" data-brand="TechPrint">TechPrint</button>
+            <button class="filter-btn" data-brand="FlexPro">FlexPro</button>
+            <button class="filter-btn" data-brand="NatureFil">NatureFil</button>
+            <button class="filter-btn" data-brand="MetalFil">MetalFil</button>
+            <button class="filter-btn" data-brand="CarbonX">CarbonX</button>
+            <button class="filter-btn" data-brand="GlowFil">GlowFil</button>
+            <button class="filter-btn" data-brand="HighTemp">HighTemp</button>
+            <button class="filter-btn" data-brand="SilkFil">SilkFil</button>
+            <button class="filter-btn" data-brand="ColorShift">ColorShift</button>
+            <button class="filter-btn" data-brand="SupportFil">SupportFil</button>
+          </div>
+        </div>
+
+        <hr class="divider" style="margin:24px 0;" />
+
+        <div class="filter-group">
+          <div class="filter-title">Нөөц</div>
+          <button class="filter-btn" id="inStockFilter" data-instock="false" data-t="inStock">Нөөцтэй</button>
+          <button class="filter-btn" id="newFilter" data-isnew="false">NEW Бүтээгдэхүүн</button>
+          <button class="filter-btn" id="featuredFilter" data-isfeatured="false" data-t="featured">Онцлох</button>
+        </div>
+      </aside>
+
+      <!-- MAIN PRODUCT AREA -->
+      <div class="shop-main">
+        <div class="shop-toolbar">
+          <input type="text" class="search-input" id="searchInput" placeholder="Хайх..." data-t-ph="search" />
+          <select class="sort-select" id="sortSelect">
+            <option value="default" data-t="sortBy">Эрэмбэлэх</option>
+            <option value="priceLow" data-t="priceLow">Үнэ: Бага → Их</option>
+            <option value="priceHigh" data-t="priceHigh">Үнэ: Их → Бага</option>
+            <option value="newest">Шинэ эхэнд</option>
+          </select>
+          <span class="products-count" id="productsCount"></span>
+        </div>
+        <div class="products-grid" id="productsGrid"></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- CART DRAWER -->
+<div id="cartOverlay"></div>
+<div id="cartDrawer">
+  <div class="cart-header">
+    <h2 data-t="cart">Сагс</h2>
+    <button class="cart-close-btn" id="cartClose">✕</button>
+  </div>
+  <div id="cartItemsList"></div>
+  <div class="cart-footer">
+    <div id="cartTotal"></div>
+    <div class="cart-actions">
+      <button class="btn-clear" id="clearCartBtn" data-t="removeAll">Бүгдийг устгах</button>
+      <button class="btn-checkout" data-t="checkout">Захиалах</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="cartToast">
+  <div class="toast-msg"></div>
+  <div class="toast-name"></div>
+  <a href="javascript:void(0)" class="toast-link" onclick="document.getElementById('cartToggle').click()"></a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">FORMLAB</div>
+        <p class="footer-desc">Монголын анхны мэргэжлийн 3D хэвлэлийн филамент дэлгүүр.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Холбоос</div>
+        <div class="footer-links">
+          <a href="index.html" data-t="home">Нүүр</a>
+          <a href="shop.html" data-t="shop">Дэлгүүр</a>
+          <a href="bundles.html" data-t="bundles">Багц</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Компани</div>
+        <div class="footer-links">
+          <a href="about.html" data-t="about">Бидний тухай</a>
+          <a href="contact.html" data-t="contact">Холбоо барих</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Холбоо барих</div>
+        <div class="footer-links">
+          <a href="mailto:info@formlab.mn">info@formlab.mn</a>
+          <a href="tel:+97699001234">+976 9900-1234</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2024 FormLab Mongolia.</span>
+      <span style="color:var(--accent);">FORMLAB</span>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+<script>
+  document.getElementById('hamburger').addEventListener('click', () => {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  });
+
+  // --- FILTER STATE ---
+  let filterType = 'all';
+  let filterBrand = 'all';
+  let filterInStock = false;
+  let filterNew = false;
+  let filterFeatured = false;
+  let searchQuery = '';
+  let sortMode = 'default';
+
+  function buildProductCard(p, i = 0) {
+    const badge = !p.inStock
+      ? `<span class="product-badge badge-out">${t('outOfStock')}</span>`
+      : p.new ? `<span class="product-badge badge-new">NEW</span>`
+      : p.featured ? `<span class="product-badge badge-featured">★</span>` : '';
+    return `
+    <div class="product-card" style="animation-delay:${(i % 12) * 0.04}s">
+      <div class="product-img-wrap">
+        <div class="product-color-swatch" style="background:${p.colorHex}"></div>
+        ${badge}
+        <img class="product-img" src="${p.img}" alt="${p.name}" loading="lazy" />
+        <button class="product-add-btn" onclick="addToCart(${p.id})" ${!p.inStock ? 'disabled' : ''} title="${t('addToCart')}">+</button>
+      </div>
+      <div class="product-body">
+        <div class="product-type">${p.type}</div>
+        <div class="product-name">${p.name}</div>
+        <div class="product-bottom">
+          <div class="product-price">${formatPrice(p.price)}</div>
+          <div class="product-brand">${p.brand}</div>
+        </div>
+      </div>
+    </div>`;
+  }
+
+  function renderProducts() {
+    let list = [...PRODUCTS];
+
+    if (filterType !== 'all') list = list.filter(p => p.type === filterType);
+    if (filterBrand !== 'all') list = list.filter(p => p.brand === filterBrand);
+    if (filterInStock) list = list.filter(p => p.inStock);
+    if (filterNew) list = list.filter(p => p.new);
+    if (filterFeatured) list = list.filter(p => p.featured);
+    if (searchQuery) {
+      const q = searchQuery.toLowerCase();
+      list = list.filter(p =>
+        p.name.toLowerCase().includes(q) ||
+        p.type.toLowerCase().includes(q) ||
+        p.brand.toLowerCase().includes(q) ||
+        p.color.toLowerCase().includes(q)
+      );
+    }
+
+    if (sortMode === 'priceLow') list.sort((a, b) => a.price - b.price);
+    else if (sortMode === 'priceHigh') list.sort((a, b) => b.price - a.price);
+    else if (sortMode === 'newest') list.sort((a, b) => (b.new ? 1 : 0) - (a.new ? 1 : 0));
+
+    const grid = document.getElementById('productsGrid');
+    const count = document.getElementById('productsCount');
+    if (count) count.textContent = list.length + ' бүтээгдэхүүн';
+    grid.innerHTML = list.length
+      ? list.map((p, i) => buildProductCard(p, i)).join('')
+      : `<div style="color:var(--text2);padding:40px;text-align:center;grid-column:1/-1;">Бүтээгдэхүүн олдсонгүй.</div>`;
+  }
+
+  // Type filters
+  document.getElementById('typeFilters').addEventListener('click', e => {
+    const btn = e.target.closest('.filter-btn[data-type]');
+    if (!btn) return;
+    document.querySelectorAll('#typeFilters .filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    filterType = btn.dataset.type;
+    renderProducts();
+  });
+
+  // Brand filters
+  document.getElementById('brandFilters').addEventListener('click', e => {
+    const btn = e.target.closest('.filter-btn[data-brand]');
+    if (!btn) return;
+    document.querySelectorAll('#brandFilters .filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    filterBrand = btn.dataset.brand;
+    renderProducts();
+  });
+
+  // Special filters
+  document.getElementById('inStockFilter').addEventListener('click', function () {
+    filterInStock = !filterInStock;
+    this.classList.toggle('active', filterInStock);
+    this.dataset.instock = filterInStock;
+    renderProducts();
+  });
+  document.getElementById('newFilter').addEventListener('click', function () {
+    filterNew = !filterNew;
+    this.classList.toggle('active', filterNew);
+    renderProducts();
+  });
+  document.getElementById('featuredFilter').addEventListener('click', function () {
+    filterFeatured = !filterFeatured;
+    this.classList.toggle('active', filterFeatured);
+    renderProducts();
+  });
+
+  // Search
+  document.getElementById('searchInput').addEventListener('input', e => {
+    searchQuery = e.target.value;
+    renderProducts();
+  });
+
+  // Sort
+  document.getElementById('sortSelect').addEventListener('change', e => {
+    sortMode = e.target.value;
+    renderProducts();
+  });
+
+  // Read URL param for type
+  const urlParams = new URLSearchParams(window.location.search);
+  const typeParam = urlParams.get('type');
+  if (typeParam) {
+    filterType = typeParam;
+    document.querySelectorAll('#typeFilters .filter-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.type === typeParam);
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', renderProducts);
+</script>
+</body>
+</html>

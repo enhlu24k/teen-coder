@@ -1,0 +1,1694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FORMLAB — Precision 3D Printing Filament</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@300;400;500&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   FORMLAB — all styles
+   ============================================================ */
+
+:root {
+  --neon:   #00f5d4;
+  --neon2:  #ff4d6d;
+  --neon3:  #7b2fff;
+  --accent: #f7c59f;
+  --dark:   #080c0e;
+  --dark2:  #0e1418;
+  --dark3:  #141c22;
+  --card:   #0d1519;
+  --glass:  rgba(0,245,212,0.04);
+  --border: rgba(0,245,212,0.12);
+  --text:   #d8eee9;
+  --muted:  #4a7a72;
+  --white:  #ffffff;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--dark);
+  color: var(--text);
+  font-family: 'Syne', sans-serif;
+  font-size: 16px;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ── Scrollbar ─────────────────────────── */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: var(--dark); }
+::-webkit-scrollbar-thumb { background: var(--neon); border-radius: 2px; }
+
+/* ── Custom cursor ─────────────────────── */
+.cursor {
+  position: fixed; width: 10px; height: 10px;
+  background: var(--neon); border-radius: 50%;
+  pointer-events: none; z-index: 99999;
+  transform: translate(-50%,-50%);
+  transition: width .18s, height .18s;
+  box-shadow: 0 0 10px var(--neon), 0 0 28px rgba(0,245,212,.35);
+}
+.cursor.big { width: 18px; height: 18px; }
+.cursor-ring {
+  position: fixed; width: 34px; height: 34px;
+  border: 1px solid rgba(0,245,212,.35); border-radius: 50%;
+  pointer-events: none; z-index: 99998;
+  transform: translate(-50%,-50%);
+  transition: width .18s, height .18s;
+}
+.cursor-ring.big { width: 50px; height: 50px; }
+
+/* ── Nav ───────────────────────────────── */
+nav {
+  position: fixed; top:0; left:0; right:0; z-index:1000;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 48px; height: 68px;
+  background: rgba(8,12,14,.92);
+  backdrop-filter: blur(22px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 26px; letter-spacing: 6px;
+  color: var(--neon); text-decoration: none;
+  display: flex; align-items: center; gap: 10px;
+  text-shadow: 0 0 22px rgba(0,245,212,.55);
+  cursor: none;
+}
+.nav-logo-dot {
+  width: 8px; height: 8px;
+  background: var(--neon); border-radius: 50%;
+  box-shadow: 0 0 10px var(--neon);
+}
+.nav-links { display:flex; gap:34px; list-style:none; }
+.nav-links a {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--muted); text-decoration: none;
+  transition: color .2s; position: relative; cursor: none;
+}
+.nav-links a::after {
+  content:''; position:absolute; bottom:-4px; left:0;
+  width:0; height:1px; background:var(--neon); transition:width .3s;
+}
+.nav-links a:hover, .nav-links a.active { color: var(--neon); }
+.nav-links a:hover::after, .nav-links a.active::after { width:100%; }
+.nav-right { display:flex; align-items:center; gap:14px; }
+
+/* Region selector */
+.region-wrap { position:relative; }
+.region-btn {
+  display:flex; align-items:center; gap:7px;
+  background:var(--glass); border:1px solid var(--border);
+  color:var(--text); padding:7px 12px; border-radius:3px;
+  cursor:none; font-family:'DM Mono',monospace;
+  font-size:11px; letter-spacing:1px; text-transform:uppercase;
+  transition:all .2s;
+}
+.region-btn:hover { border-color:var(--neon); color:var(--neon); }
+.region-dropdown {
+  position:absolute; top:44px; right:0;
+  background:var(--dark2); border:1px solid var(--border);
+  border-radius:6px; min-width:205px;
+  display:none; z-index:3000;
+  box-shadow:0 24px 60px rgba(0,0,0,.9);
+  overflow:hidden;
+}
+.region-dropdown.open { display:block; animation:fadeDown .17s ease; }
+@keyframes fadeDown { from{opacity:0;transform:translateY(-8px)} to{opacity:1;transform:translateY(0)} }
+.region-opt {
+  display:flex; align-items:center; gap:11px;
+  padding:11px 14px; cursor:none;
+  transition:background .14s; border-bottom:1px solid rgba(0,245,212,.05);
+  font-size:12px; font-family:'DM Mono',monospace;
+}
+.region-opt:last-child { border-bottom:none; }
+.region-opt:hover { background:var(--glass); color:var(--neon); }
+.region-opt.active { color:var(--neon); background:rgba(0,245,212,.06); }
+.region-opt .ri { display:flex; flex-direction:column; }
+.region-opt .ri span:first-child { font-weight:500; }
+.region-opt .ri span:last-child { font-size:10px; color:var(--muted); margin-top:1px; }
+
+/* Cart btn */
+.cart-btn {
+  position:relative; background:none;
+  color:var(--text); cursor:none;
+  width:40px; height:40px; display:flex;
+  align-items:center; justify-content:center;
+  border:1px solid var(--border); border-radius:3px;
+  transition:all .2s; font-size:18px;
+}
+.cart-btn:hover { border-color:var(--neon); color:var(--neon); box-shadow:0 0 16px rgba(0,245,212,.15); }
+
+/* ── Pages ─────────────────────────────── */
+.page { display:none; padding-top:68px; min-height:100vh; position:relative; z-index:1; }
+.page.active { display:block; }
+
+/* ── Hero ──────────────────────────────── */
+.hero {
+  position:relative; height:100vh;
+  display:flex; align-items:center; overflow:hidden;
+}
+.hero-bg {
+  position:absolute; inset:0; z-index:0;
+  background: radial-gradient(ellipse at 65% 40%,rgba(0,245,212,.07) 0%,transparent 55%),
+              radial-gradient(ellipse at 15% 80%,rgba(123,47,255,.08) 0%,transparent 45%),
+              var(--dark);
+}
+.hero-grid {
+  position:absolute; inset:0;
+  background-image:
+    linear-gradient(rgba(0,245,212,.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,245,212,.03) 1px,transparent 1px);
+  background-size:52px 52px;
+  animation:gridMove 18s linear infinite;
+}
+@keyframes gridMove { to { transform:translateY(52px); } }
+.hero-content {
+  position:relative; z-index:1; padding:0 80px; max-width:720px;
+}
+.hero-tag {
+  font-family:'DM Mono',monospace;
+  font-size:10px; letter-spacing:4px; color:var(--neon);
+  text-transform:uppercase; margin-bottom:22px;
+  display:flex; align-items:center; gap:14px;
+}
+.hero-tag::before { content:''; width:28px; height:1px; background:var(--neon); }
+.hero-title {
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(68px,9vw,128px); line-height:.92;
+  color:var(--white); letter-spacing:-1px; margin-bottom:26px;
+}
+.hero-title span { color:var(--neon); text-shadow:0 0 38px rgba(0,245,212,.4); }
+.hero-desc {
+  font-family:'DM Mono',monospace;
+  font-size:13px; line-height:1.8; color:var(--muted);
+  max-width:440px; margin-bottom:40px;
+}
+.hero-btns { display:flex; gap:12px; flex-wrap:wrap; }
+.btn-primary {
+  padding:14px 36px; background:var(--neon); color:#000;
+  font-family:'Bebas Neue',sans-serif; font-size:16px;
+  letter-spacing:4px; border:none; cursor:none; border-radius:3px;
+  transition:all .28s; box-shadow:0 0 26px rgba(0,245,212,.28);
+}
+.btn-primary:hover { box-shadow:0 0 48px rgba(0,245,212,.58); transform:translateY(-2px); }
+.btn-secondary {
+  padding:14px 36px; background:none; color:var(--text);
+  border:1px solid var(--border); font-family:'Bebas Neue',sans-serif;
+  font-size:16px; letter-spacing:4px; cursor:none; border-radius:3px;
+  transition:all .28s;
+}
+.btn-secondary:hover { border-color:var(--neon); color:var(--neon); box-shadow:0 0 16px rgba(0,245,212,.1); }
+
+/* Spool hero visual */
+.hero-visual {
+  position:absolute; right:6%; top:50%; transform:translateY(-50%);
+  z-index:0; display:flex; gap:18px; opacity:.15;
+}
+.spool-deco {
+  border-radius:50%; border:14px solid currentColor;
+  position:relative; animation:spinSlow 10s linear infinite;
+}
+.spool-deco::after {
+  content:''; position:absolute; inset:12px; border-radius:50%;
+  border:3px solid currentColor; opacity:.35;
+}
+.spool-deco:nth-child(1){ width:130px;height:130px;color:var(--neon);animation-duration:10s; }
+.spool-deco:nth-child(2){ width:100px;height:100px;color:var(--accent);animation-duration:14s;animation-direction:reverse;margin-top:30px; }
+.spool-deco:nth-child(3){ width:118px;height:118px;color:var(--neon3);animation-duration:8s; }
+@keyframes spinSlow { to { transform:rotate(360deg); } }
+
+/* ── Glow line ─────────────────────────── */
+.glow-line { height:1px; background:linear-gradient(90deg,transparent,var(--neon),transparent); opacity:.28; }
+
+/* ── Sections ──────────────────────────── */
+.section { padding:88px 80px; }
+.section-header {
+  margin-bottom:50px; display:flex;
+  align-items:flex-end; justify-content:space-between;
+}
+.section-tag {
+  font-family:'DM Mono',monospace;
+  font-size:10px; letter-spacing:4px; color:var(--neon);
+  text-transform:uppercase; margin-bottom:10px;
+  display:flex; align-items:center; gap:10px;
+}
+.section-tag::before { content:''; width:18px; height:1px; background:var(--neon); }
+.section-title { font-family:'Bebas Neue',sans-serif; font-size:50px; color:var(--white); line-height:1; }
+.view-all {
+  font-family:'DM Mono',monospace; font-size:11px; letter-spacing:2px;
+  color:var(--neon); text-transform:uppercase;
+  cursor:none; background:none; border:none;
+  display:flex; align-items:center; gap:8px; transition:gap .2s;
+}
+.view-all:hover { gap:14px; }
+
+/* ── Product grid ──────────────────────── */
+.product-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:18px; }
+.product-card {
+  background:var(--card); border:1px solid var(--border);
+  border-radius:8px; overflow:hidden; cursor:none;
+  transition:all .28s; position:relative;
+}
+.product-card:hover {
+  border-color:rgba(0,245,212,.28);
+  transform:translateY(-5px);
+  box-shadow:0 18px 48px rgba(0,0,0,.5),0 0 22px rgba(0,245,212,.07);
+}
+.product-img {
+  height:188px; display:flex; align-items:center; justify-content:center;
+  background:var(--dark3); position:relative; overflow:hidden;
+}
+.product-img::after {
+  content:''; position:absolute; inset:0;
+  background:radial-gradient(circle at center,rgba(0,245,212,.07) 0%,transparent 70%);
+  opacity:0; transition:opacity .28s;
+}
+.product-card:hover .product-img::after { opacity:1; }
+
+/* Spool visualisation */
+.spool-vis {
+  width:86px; height:86px; border-radius:50%;
+  border:12px solid currentColor; position:relative;
+  transition:transform .4s ease;
+}
+.spool-vis::after {
+  content:''; position:absolute; inset:10px;
+  border-radius:50%; border:2px solid currentColor; opacity:.28;
+}
+.product-card:hover .spool-vis { transform:rotate(60deg); }
+
+/* Badge */
+.product-badge {
+  position:absolute; top:10px; left:10px;
+  font-family:'DM Mono',monospace;
+  font-size:9px; letter-spacing:1px;
+  padding:3px 8px; border-radius:2px; text-transform:uppercase;
+}
+.product-badge.new  { background:var(--neon);  color:#000; }
+.product-badge.sale { background:var(--neon2); color:#fff; }
+.product-badge.pro  { background:var(--neon3); color:#fff; }
+
+.product-info { padding:14px 16px; }
+.product-category {
+  font-family:'DM Mono',monospace;
+  font-size:9px; letter-spacing:2px; color:var(--muted);
+  text-transform:uppercase; margin-bottom:5px;
+}
+.product-name  { font-weight:700; font-size:14px; color:var(--white); margin-bottom:3px; letter-spacing:.5px; }
+.product-desc  { font-family:'DM Mono',monospace; font-size:11px; color:var(--muted); margin-bottom:13px; line-height:1.5; }
+.product-footer { display:flex; align-items:center; justify-content:space-between; }
+.product-price { font-family:'DM Mono',monospace; font-size:14px; color:var(--neon); }
+.product-price .old { font-size:10px; color:var(--muted); text-decoration:line-through; margin-right:5px; }
+
+.add-btn {
+  background:var(--glass); border:1px solid var(--border);
+  color:var(--neon); width:34px; height:34px; border-radius:50%;
+  cursor:none; font-size:20px; line-height:1;
+  display:flex; align-items:center; justify-content:center;
+  transition:all .2s; user-select:none;
+}
+.add-btn:hover { background:var(--neon); color:#000; box-shadow:0 0 18px rgba(0,245,212,.4); }
+.add-btn:active { transform:scale(.88); }
+
+/* In-cart indicator */
+.product-card.in-cart .add-btn { background:rgba(0,245,212,.15); border-color:var(--neon); }
+.in-cart-badge {
+  position:absolute; top:10px; right:10px;
+  background:rgba(0,245,212,.15); border:1px solid var(--neon);
+  color:var(--neon); font-family:'DM Mono',monospace;
+  font-size:9px; padding:2px 7px; border-radius:2px;
+  display:none; letter-spacing:1px;
+}
+.product-card.in-cart .in-cart-badge { display:block; }
+
+/* ── Collection banners ────────────────── */
+.collection-banners { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+.coll-banner {
+  border-radius:8px; overflow:hidden; position:relative;
+  height:278px; cursor:none;
+  display:flex; align-items:flex-end; padding:26px 30px;
+  transition:transform .3s;
+}
+.coll-banner:hover { transform:scale(1.01); }
+.coll-banner-1 { background:linear-gradient(135deg,#040e0e,#001c1a,#040e0e); border:1px solid rgba(0,245,212,.18); }
+.coll-banner-2 { background:linear-gradient(135deg,#0a0014,#1a0030,#0a0014); border:1px solid rgba(123,47,255,.18); }
+.coll-bg-emoji { position:absolute; right:22px; top:50%; transform:translateY(-50%); font-size:88px; opacity:.18; }
+.coll-tag  { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:3px; text-transform:uppercase; color:var(--muted); margin-bottom:7px; }
+.coll-title{ font-family:'Bebas Neue',sans-serif; font-size:40px; color:var(--white); margin-bottom:13px; line-height:1; }
+.coll-link { font-family:'DM Mono',monospace; font-size:11px; letter-spacing:2px; color:var(--neon); text-transform:uppercase; display:flex; align-items:center; gap:8px; }
+
+/* ── Shop page ─────────────────────────── */
+.shop-layout { display:flex; gap:26px; padding:34px 80px 80px; }
+.shop-filters { width:208px; flex-shrink:0; }
+.filter-group { margin-bottom:26px; }
+.filter-title {
+  font-family:'DM Mono',monospace; font-size:10px; letter-spacing:2px;
+  color:var(--neon); text-transform:uppercase;
+  margin-bottom:13px; padding-bottom:7px; border-bottom:1px solid var(--border);
+}
+.filter-opt {
+  display:flex; align-items:center; gap:10px;
+  padding:7px 0; cursor:none; font-size:12px; color:var(--muted);
+  transition:color .18s; font-family:'DM Mono',monospace; user-select:none;
+}
+.filter-opt:hover { color:var(--text); }
+.filter-cb {
+  width:15px; height:15px; border:1px solid var(--border);
+  border-radius:2px; display:flex; align-items:center;
+  justify-content:center; flex-shrink:0; transition:all .18s;
+  font-size:9px; color:transparent;
+}
+.filter-opt.checked { color:var(--text); }
+.filter-opt.checked .filter-cb { background:var(--neon); border-color:var(--neon); color:#000; }
+.shop-products { flex:1; }
+.shop-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:22px; }
+.shop-count { font-family:'DM Mono',monospace; font-size:11px; color:var(--muted); letter-spacing:1px; }
+.sort-select {
+  background:var(--card); border:1px solid var(--border); color:var(--text);
+  padding:8px 11px; border-radius:3px; font-family:'DM Mono',monospace;
+  font-size:11px; cursor:none; outline:none;
+}
+.shop-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+
+/* ── Page header ───────────────────────── */
+.page-header {
+  padding:50px 80px 34px;
+  border-bottom:1px solid var(--border);
+  background:linear-gradient(180deg,var(--dark3) 0%,transparent 100%);
+}
+.page-header-tag {
+  font-family:'DM Mono',monospace; font-size:10px; letter-spacing:4px;
+  color:var(--neon); text-transform:uppercase; margin-bottom:10px;
+  display:flex; align-items:center; gap:10px;
+}
+.page-header-tag::before { content:''; width:18px; height:1px; background:var(--neon); }
+.page-header h1 { font-family:'Bebas Neue',sans-serif; font-size:70px; color:var(--white); line-height:1; }
+
+/* ── About ─────────────────────────────── */
+.about-hero {
+  height:56vh; display:flex; align-items:center;
+  padding:0 80px; position:relative; overflow:hidden;
+  background:linear-gradient(135deg,var(--dark),var(--dark3));
+}
+.about-hero-bg { position:absolute; inset:0; background:radial-gradient(ellipse at 75% 50%,rgba(0,245,212,.08) 0%,transparent 60%); }
+.about-content { position:relative; z-index:1; max-width:560px; }
+.about-h1 { font-family:'Bebas Neue',sans-serif; font-size:88px; line-height:.9; color:var(--white); margin-bottom:20px; }
+.about-h1 span { color:var(--neon); }
+.about-p { font-family:'DM Mono',monospace; font-size:13px; color:var(--muted); line-height:1.85; }
+.about-stats { display:grid; grid-template-columns:repeat(4,1fr); gap:18px; padding:52px 80px; border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
+.stat { text-align:center; }
+.stat-num { font-family:'Bebas Neue',sans-serif; font-size:52px; color:var(--neon); }
+.stat-label { font-family:'DM Mono',monospace; font-size:10px; letter-spacing:2px; color:var(--muted); text-transform:uppercase; margin-top:4px; }
+.about-values { padding:68px 80px; display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+.value-card { background:var(--card); border:1px solid var(--border); border-radius:8px; padding:26px; transition:border-color .28s; }
+.value-card:hover { border-color:rgba(0,245,212,.28); }
+.value-icon { font-size:34px; margin-bottom:12px; }
+.value-title { font-family:'Bebas Neue',sans-serif; font-size:20px; letter-spacing:2px; color:var(--white); margin-bottom:9px; }
+.value-text  { font-family:'DM Mono',monospace; font-size:12px; color:var(--muted); line-height:1.75; }
+
+/* ── Contact ───────────────────────────── */
+.contact-layout { display:grid; grid-template-columns:1fr 1fr; min-height:calc(100vh - 68px); }
+.contact-info { background:var(--dark3); padding:70px 80px; border-right:1px solid var(--border); }
+.contact-info h2 { font-family:'Bebas Neue',sans-serif; font-size:66px; color:var(--white); line-height:1; margin-bottom:20px; }
+.contact-info h2 span { color:var(--neon); }
+.contact-info p { font-family:'DM Mono',monospace; color:var(--muted); font-size:13px; line-height:1.85; margin-bottom:42px; }
+.contact-details { display:flex; flex-direction:column; gap:20px; }
+.contact-detail { display:flex; gap:14px; }
+.contact-detail-icon { font-size:20px; margin-top:2px; }
+.contact-detail-text { font-family:'DM Mono',monospace; font-size:12px; color:var(--muted); }
+.contact-detail-text strong { display:block; color:var(--text); font-weight:500; letter-spacing:1px; margin-bottom:3px; }
+.contact-form-panel { padding:70px 80px; background:var(--dark2); }
+.contact-form-panel h3 { font-family:'Bebas Neue',sans-serif; font-size:20px; letter-spacing:4px; color:var(--neon); margin-bottom:34px; }
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px; }
+.form-group { margin-bottom:14px; }
+.form-label { display:block; font-family:'DM Mono',monospace; font-size:10px; letter-spacing:2px; text-transform:uppercase; color:var(--muted); margin-bottom:7px; }
+.form-input {
+  width:100%; padding:12px 13px;
+  background:var(--card); border:1px solid var(--border);
+  border-radius:3px; color:var(--text);
+  font-family:'DM Mono',monospace; font-size:13px;
+  outline:none; transition:border-color .2s; cursor:none;
+}
+.form-input:focus { border-color:var(--neon); box-shadow:0 0 10px rgba(0,245,212,.1); }
+.form-input::placeholder { color:var(--muted); }
+textarea.form-input { resize:vertical; min-height:110px; }
+.submit-btn {
+  width:100%; padding:14px; background:var(--neon);
+  border:none; color:#000; font-family:'Bebas Neue',sans-serif;
+  font-size:16px; letter-spacing:4px;
+  cursor:none; border-radius:3px; transition:all .28s;
+}
+.submit-btn:hover { box-shadow:0 0 34px rgba(0,245,212,.34); transform:translateY(-1px); }
+
+/* ── Footer ────────────────────────────── */
+footer {
+  background:var(--dark2); border-top:1px solid var(--border);
+  padding:54px 80px 28px;
+}
+.footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:34px; margin-bottom:34px; }
+.footer-brand .logo { font-family:'Bebas Neue',sans-serif; font-size:26px; letter-spacing:6px; color:var(--neon); margin-bottom:12px; display:block; text-shadow:0 0 18px rgba(0,245,212,.4); }
+.footer-brand p { font-family:'DM Mono',monospace; font-size:12px; color:var(--muted); line-height:1.75; max-width:250px; }
+.footer-col h4 { font-family:'DM Mono',monospace; font-size:10px; letter-spacing:2px; color:var(--text); text-transform:uppercase; margin-bottom:13px; }
+.footer-col a { display:block; font-family:'DM Mono',monospace; font-size:12px; color:var(--muted); text-decoration:none; margin-bottom:9px; transition:color .18s; cursor:none; }
+.footer-col a:hover { color:var(--neon); }
+.footer-bottom { border-top:1px solid var(--border); padding-top:20px; display:flex; justify-content:space-between; align-items:center; }
+.footer-bottom p { font-family:'DM Mono',monospace; font-size:11px; color:var(--muted); }
+.social-links { display:flex; gap:9px; }
+.social-link { width:33px; height:33px; border:1px solid var(--border); border-radius:3px; display:flex; align-items:center; justify-content:center; color:var(--muted); cursor:none; transition:all .18s; font-size:13px; }
+.social-link:hover { border-color:var(--neon); color:var(--neon); box-shadow:0 0 10px rgba(0,245,212,.18); }
+
+/* ── Toast ─────────────────────────────── */
+.toast {
+  position:fixed; bottom:26px; left:50%;
+  transform:translateX(-50%) translateY(100px);
+  background:var(--dark2); border:1px solid var(--neon);
+  color:var(--text); padding:12px 20px; border-radius:5px;
+  font-family:'DM Mono',monospace; font-size:12px; letter-spacing:.8px;
+  z-index:9999; transition:transform .36s cubic-bezier(0.34,1.56,0.64,1);
+  display:flex; align-items:center; gap:9px;
+  box-shadow:0 0 26px rgba(0,245,212,.2); white-space:nowrap;
+}
+.toast.show { transform:translateX(-50%) translateY(0); }
+.toast-icon { color:var(--neon); font-size:14px; }
+
+/* ── Shake animation ───────────────────── */
+@keyframes shake {
+  0%,100%{ transform:translateX(0); }
+  20%    { transform:translateX(-6px); }
+  40%    { transform:translateX(6px); }
+  60%    { transform:translateX(-4px); }
+  80%    { transform:translateX(4px); }
+}
+.shake { animation:shake .4s ease; }
+
+/* ── Fade-up scroll anim ───────────────── */
+.fade-up { opacity:0; transform:translateY(26px); transition:opacity .55s, transform .55s; }
+.fade-up.visible { opacity:1; transform:translateY(0); }
+
+/* ============================================================
+   CART CSS (merged from cart.css)
+   ============================================================ */
+
+/* ---------- Overlay ---------- */
+.cart-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.78);
+  z-index: 2000; opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.32s ease;
+  backdrop-filter: blur(3px);
+}
+.cart-overlay.open { opacity: 1; pointer-events: all; }
+
+/* ---------- Sidebar ---------- */
+.cart-sidebar {
+  position: fixed; top: 0; right: -500px;
+  width: 460px; height: 100dvh;
+  background: var(--dark2);
+  border-left: 1px solid var(--border);
+  z-index: 2001;
+  transition: right 0.38s cubic-bezier(0.4,0,0.2,1);
+  display: flex; flex-direction: column;
+  overflow: hidden;
+}
+.cart-sidebar.open { right: 0; }
+
+/* ---------- Header ---------- */
+.cart-header {
+  padding: 24px 28px 18px;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+.cart-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px; color: var(--neon);
+  letter-spacing: 4px;
+  display: flex; align-items: center; gap: 10px;
+}
+.cart-title-count {
+  font-family: 'DM Mono', monospace;
+  font-size: 12px; color: var(--muted); letter-spacing: 1px;
+}
+.cart-close {
+  background: none; border: 1px solid transparent;
+  color: var(--muted); cursor: none;
+  font-size: 20px; width: 34px; height: 34px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 3px; transition: all 0.18s; line-height: 1;
+}
+.cart-close:hover { color: var(--neon2); border-color: rgba(255,77,109,.3); background: rgba(255,77,109,.08); }
+
+/* ---------- Items scroll area ---------- */
+.cart-items {
+  flex: 1; overflow-y: auto; overflow-x: hidden;
+  padding: 12px 28px; scroll-behavior: smooth;
+}
+.cart-items::-webkit-scrollbar { width: 3px; }
+.cart-items::-webkit-scrollbar-track { background: transparent; }
+.cart-items::-webkit-scrollbar-thumb { background: var(--neon); border-radius: 2px; }
+
+/* ---------- Empty state ---------- */
+.cart-empty {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  min-height: 340px; color: var(--muted);
+  text-align: center; gap: 12px;
+  animation: fadeInUp 0.4s ease;
+}
+.cart-empty-icon { font-size: 52px; opacity: 0.2; animation: spin 8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.cart-empty h3 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 18px; letter-spacing: 3px; color: var(--muted);
+}
+.cart-empty p { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: .5px; }
+
+/* ---------- Single cart item ---------- */
+.cart-item {
+  display: flex; gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(0,245,212,.07);
+  animation: slideIn 0.28s ease; position: relative;
+}
+.cart-item:last-child { border-bottom: none; }
+@keyframes slideIn {
+  from { opacity:0; transform:translateX(20px); }
+  to   { opacity:1; transform:translateX(0); }
+}
+@keyframes fadeInUp {
+  from { opacity:0; transform:translateY(16px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+.cart-item-thumb {
+  width: 68px; height: 68px; border-radius: 6px;
+  background: var(--dark3); border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; overflow: hidden;
+}
+.cart-thumb-spool {
+  width: 42px; height: 42px; border-radius: 50%;
+  border: 7px solid currentColor; position: relative; flex-shrink: 0;
+}
+.cart-thumb-spool::after {
+  content:''; position: absolute; inset: 6px;
+  border-radius: 50%; border: 1.5px solid currentColor; opacity: 0.3;
+}
+
+.cart-item-body { flex: 1; min-width: 0; }
+.cart-item-name {
+  font-weight: 700; font-size: 13px; letter-spacing: .5px;
+  color: var(--white); margin-bottom: 2px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.cart-item-meta {
+  font-family: 'DM Mono', monospace; font-size: 10px;
+  color: var(--muted); margin-bottom: 10px; letter-spacing: .5px;
+}
+.cart-item-controls { display: flex; align-items: center; gap: 6px; }
+
+/* Qty buttons */
+.qty-btn {
+  width: 26px; height: 26px; border: 1px solid var(--border);
+  background: none; color: var(--text); cursor: none;
+  border-radius: 3px; font-size: 15px; line-height: 1;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.15s; flex-shrink: 0; user-select: none;
+}
+.qty-btn:hover { border-color: var(--neon); color: var(--neon); background: rgba(0,245,212,.06); }
+.qty-btn:active { transform: scale(.9); }
+.qty-display {
+  font-family: 'DM Mono', monospace; font-size: 13px;
+  min-width: 24px; text-align: center; color: var(--white);
+}
+.cart-item-price {
+  font-family: 'DM Mono', monospace; font-size: 13px;
+  color: var(--neon); margin-left: 6px; white-space: nowrap;
+}
+.cart-item-remove {
+  background: none; border: none; color: var(--muted);
+  cursor: none; font-size: 17px; line-height: 1;
+  padding: 0 2px; margin-left: auto;
+  transition: color 0.18s; flex-shrink: 0;
+}
+.cart-item-remove:hover { color: var(--neon2); }
+.cart-item-remove:active { transform: scale(.85); }
+
+/* ---------- Footer ---------- */
+.cart-footer {
+  padding: 16px 28px 24px;
+  border-top: 1px solid var(--border);
+  background: var(--dark);
+  flex-shrink: 0;
+}
+.cart-promo { display: flex; gap: 8px; margin-bottom: 14px; }
+.cart-promo input {
+  flex: 1; padding: 9px 12px;
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 3px; color: var(--text);
+  font-family: 'DM Mono', monospace; font-size: 11px;
+  outline: none; cursor: none; transition: border-color 0.2s;
+  letter-spacing: 1px; text-transform: uppercase;
+}
+.cart-promo input:focus { border-color: var(--neon); }
+.cart-promo input::placeholder { color: var(--muted); text-transform: uppercase; }
+.cart-promo-btn {
+  padding: 9px 14px; background: none;
+  border: 1px solid var(--border); color: var(--text);
+  font-family: 'DM Mono', monospace; font-size: 11px;
+  letter-spacing: 1px; cursor: none;
+  border-radius: 3px; transition: all 0.18s; white-space: nowrap;
+}
+.cart-promo-btn:hover { border-color: var(--neon); color: var(--neon); }
+.cart-promo-btn.applied { border-color: var(--neon); color: var(--neon); background: rgba(0,245,212,.08); }
+
+.cart-savings {
+  font-family: 'DM Mono', monospace; font-size: 11px;
+  color: var(--neon); margin-bottom: 10px; letter-spacing: .5px;
+  display: none;
+}
+.cart-savings.show { display: block; animation: fadeInUp 0.3s ease; }
+
+.cart-lines { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+.cart-line {
+  display: flex; justify-content: space-between; align-items: center;
+  font-family: 'DM Mono', monospace; font-size: 11px;
+  color: var(--muted); letter-spacing: .5px;
+}
+.cart-line.total {
+  font-size: 13px; color: var(--text);
+  padding-top: 8px; border-top: 1px solid var(--border); margin-top: 2px;
+}
+.cart-line.total .cart-line-val {
+  font-family: 'DM Mono', monospace; font-size: 20px; color: var(--neon);
+}
+.cart-line-val { color: var(--text); }
+
+.cart-note {
+  font-family: 'DM Mono', monospace; font-size: 10px;
+  color: var(--muted); margin-bottom: 12px; letter-spacing: .4px;
+  display: flex; align-items: center; gap: 6px;
+}
+.cart-note.free-ship { color: var(--neon); }
+
+.checkout-btn {
+  width: 100%; padding: 15px; background: var(--neon);
+  border: none; color: #000;
+  font-family: 'Bebas Neue', sans-serif; font-size: 17px;
+  letter-spacing: 4px; cursor: none; border-radius: 3px;
+  transition: all 0.25s;
+  box-shadow: 0 0 22px rgba(0,245,212,.22);
+  position: relative; overflow: hidden;
+}
+.checkout-btn::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(90deg,transparent 0%,rgba(255,255,255,.15) 50%,transparent 100%);
+  transform: translateX(-100%); transition: transform 0.5s ease;
+}
+.checkout-btn:hover { box-shadow: 0 0 44px rgba(0,245,212,.5); transform: translateY(-1px); }
+.checkout-btn:hover::after { transform: translateX(100%); }
+.checkout-btn:active { transform: translateY(0); }
+
+/* ---------- Cart badge ---------- */
+.cart-count {
+  position: absolute; top: -7px; right: -7px;
+  background: var(--neon2); color: #fff;
+  font-family: 'DM Mono', monospace; font-size: 9px; font-weight: 500;
+  width: 18px; height: 18px; border-radius: 50%;
+  display: none; align-items: center; justify-content: center;
+  border: 2px solid var(--dark);
+}
+.cart-count.show {
+  display: flex;
+  animation: popIn 0.3s cubic-bezier(0.34,1.56,0.64,1);
+}
+@keyframes popIn {
+  from { transform: scale(0) rotate(-10deg); }
+  to   { transform: scale(1) rotate(0); }
+}
+
+/* ---------- Cart button pulse ---------- */
+@keyframes cartPulse {
+  0%   { transform: scale(1); }
+  30%  { transform: scale(1.28); }
+  60%  { transform: scale(.95); }
+  100% { transform: scale(1); }
+}
+.cart-btn.pulse { animation: cartPulse 0.38s ease; }
+
+/* ── Responsive ────────────────────────── */
+@media (max-width:1100px) {
+  .product-grid,.shop-grid { grid-template-columns:repeat(2,1fr); }
+  .footer-grid { grid-template-columns:1fr 1fr; }
+  nav { padding:0 24px; }
+  .hero-content,.section,.shop-layout,.about-stats,.about-values,.about-hero,
+  .contact-info,.contact-form-panel,.footer,.page-header { padding-left:28px; padding-right:28px; }
+  .hero-visual { display:none; }
+  .cart-sidebar { width:100%; right:-100%; }
+}
+</style>
+</head>
+<body>
+
+<div class="cursor"      id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- ═══════════════ NAV ═══════════════ -->
+<nav>
+  <a class="nav-logo" href="#" data-page="home">
+    <span class="nav-logo-dot"></span>FORMLAB
+  </a>
+  <ul class="nav-links">
+    <li><a href="#" data-page="home"    id="nav-home"    class="active">HOME</a></li>
+    <li><a href="#" data-page="shop"    id="nav-shop">SHOP</a></li>
+    <li><a href="#" data-page="about"   id="nav-about">ABOUT</a></li>
+    <li><a href="#" data-page="contact" id="nav-contact">CONTACT</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="region-wrap">
+      <button class="region-btn" id="regionBtn">
+        <span id="regionFlag">🇲🇳</span>
+        <span id="regionLabel">Mongolia</span>
+        <span>▾</span>
+      </button>
+      <div class="region-dropdown" id="regionDropdown"></div>
+    </div>
+    <button class="cart-btn" id="cartBtn" aria-label="Open cart">
+      🛒
+      <div class="cart-count" id="cartCount">0</div>
+    </button>
+  </div>
+</nav>
+
+<!-- ═══════════════ CART SIDEBAR ═══════════════ -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<div class="cart-sidebar" id="cartSidebar" role="dialog" aria-label="Shopping cart">
+  <div class="cart-header">
+    <div class="cart-title">
+      CART <span class="cart-title-count" id="cartTitleCount"></span>
+    </div>
+    <button class="cart-close" id="cartCloseBtn" aria-label="Close cart">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer" id="cartFooter" style="display:none;">
+    <div class="cart-promo">
+      <input type="text" id="promoInput" placeholder="Promo code" maxlength="20">
+      <button class="cart-promo-btn" id="promoBtn">APPLY</button>
+    </div>
+    <div class="cart-savings" id="cartSavings"></div>
+    <div class="cart-lines">
+      <div class="cart-line">
+        <span>Subtotal</span>
+        <span class="cart-line-val" id="cartLineSubtotal">$0.00</span>
+      </div>
+      <div class="cart-line">
+        <span>Shipping</span>
+        <span class="cart-line-val" id="cartLineShipping">$9.99</span>
+      </div>
+      <div class="cart-line total">
+        <span>Total</span>
+        <span class="cart-line-val" id="cartLineTotal">$0.00</span>
+      </div>
+    </div>
+    <p class="cart-note" id="cartNote">Add more for free shipping</p>
+    <button class="checkout-btn" id="checkoutBtn">CHECKOUT →</button>
+  </div>
+</div>
+
+<!-- ═══════════════ HOME ═══════════════ -->
+<div class="page active" id="page-home">
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-visual">
+      <div class="spool-deco"></div>
+      <div class="spool-deco"></div>
+      <div class="spool-deco"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-tag">PRECISION FILAMENT · FORMLAB 2025</div>
+      <h1 class="hero-title">PRINT WITH<br><span>PRECISION</span></h1>
+      <p class="hero-desc">Engineering-grade 3D printing filament for professionals and makers. From PLA to high-temp polymers — every spool, perfected.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" data-page="shop">SHOP FILAMENT</button>
+        <button class="btn-secondary" data-page="about">LEARN MORE</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="glow-line"></div>
+
+  <section class="section">
+    <div class="section-header fade-up">
+      <div>
+        <div class="section-tag">FEATURED PRODUCTS</div>
+        <div class="section-title">TOP SELLERS</div>
+      </div>
+      <button class="view-all" data-page="shop">View All →</button>
+    </div>
+    <div class="product-grid" id="featuredGrid"></div>
+  </section>
+
+  <div class="glow-line"></div>
+
+  <section class="section" style="padding-top:56px;padding-bottom:100px;">
+    <div class="collection-banners">
+      <div class="coll-banner coll-banner-1 fade-up">
+        <div class="coll-bg-emoji">⚗️</div>
+        <div>
+          <div class="coll-tag">ENGINEERING GRADE</div>
+          <div class="coll-title">HIGH-TEMP<br>SERIES</div>
+          <div class="coll-link">Explore →</div>
+        </div>
+      </div>
+      <div class="coll-banner coll-banner-2 fade-up">
+        <div class="coll-bg-emoji">🎨</div>
+        <div>
+          <div class="coll-tag">LIMITED PALETTE</div>
+          <div class="coll-title">CHROMA<br>COLLECTION</div>
+          <div class="coll-link">Explore →</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="logo">FORMLAB</span>
+        <p>Engineering-grade filament for people who demand more from their prints. Precision from spool to layer.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Materials</h4>
+        <a href="#">PLA Series</a>
+        <a href="#">ABS / ASA</a>
+        <a href="#">Engineering</a>
+        <a href="#">New Arrivals</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#" data-page="about">About</a>
+        <a href="#">Careers</a>
+        <a href="#">Press</a>
+        <a href="#">Sustainability</a>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <a href="#" data-page="contact">Contact</a>
+        <a href="#">Shipping</a>
+        <a href="#">Returns</a>
+        <a href="#">Print Settings</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 FORMLAB. All rights reserved.</p>
+      <div class="social-links">
+        <div class="social-link">𝕏</div>
+        <div class="social-link">📸</div>
+        <div class="social-link">▶️</div>
+        <div class="social-link">💬</div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ═══════════════ SHOP ═══════════════ -->
+<div class="page" id="page-shop">
+  <div class="page-header">
+    <div class="page-header-tag">FORMLAB STORE</div>
+    <h1>ALL FILAMENT</h1>
+  </div>
+  <div class="shop-layout">
+    <aside class="shop-filters">
+      <div class="filter-group">
+        <div class="filter-title">Material</div>
+        <div id="filterCats"></div>
+      </div>
+      <div class="filter-group">
+        <div class="filter-title">Price Range</div>
+        <div id="filterPrices"></div>
+      </div>
+      <div class="filter-group">
+        <div class="filter-title">Diameter</div>
+        <div id="filterDias"></div>
+      </div>
+    </aside>
+    <div class="shop-products">
+      <div class="shop-header">
+        <span class="shop-count" id="shopCount">64 Products</span>
+        <select class="sort-select" id="sortSelect">
+          <option>Sort: Featured</option>
+          <option>Price: Low–High</option>
+          <option>Price: High–Low</option>
+          <option>Newest</option>
+        </select>
+      </div>
+      <div class="shop-grid" id="shopGrid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ ABOUT ═══════════════ -->
+<div class="page" id="page-about">
+  <div class="about-hero">
+    <div class="about-hero-bg"></div>
+    <div class="about-content">
+      <div class="about-h1">PRECISION<br><span>MATTERS</span></div>
+      <p class="about-p">FORMLAB was founded by engineers frustrated by inconsistent filament. We obsess over diameter tolerance, moisture control, and spool winding so your prints come out right — every single time.</p>
+    </div>
+  </div>
+  <div class="about-stats">
+    <div class="stat fade-up"><div class="stat-num">±0.02</div><div class="stat-label">mm Tolerance</div></div>
+    <div class="stat fade-up"><div class="stat-num">50K+</div><div class="stat-label">Makers</div></div>
+    <div class="stat fade-up"><div class="stat-num">38+</div><div class="stat-label">Materials</div></div>
+    <div class="stat fade-up"><div class="stat-num">2019</div><div class="stat-label">Founded</div></div>
+  </div>
+  <div class="about-values">
+    <div class="value-card fade-up">
+      <div class="value-icon">🔬</div>
+      <div class="value-title">PRECISION</div>
+      <p class="value-text">Every spool is measured every 20cm. Our ±0.02mm tolerance means no clogs, no under-extrusion — just clean, repeatable prints.</p>
+    </div>
+    <div class="value-card fade-up">
+      <div class="value-icon">🌱</div>
+      <div class="value-title">SUSTAINABILITY</div>
+      <p class="value-text">PLA sourced from renewable plant starch. Cardboard spools. Minimal packaging. Working toward a fully circular production cycle by 2027.</p>
+    </div>
+    <div class="value-card fade-up">
+      <div class="value-icon">⚙️</div>
+      <div class="value-title">ENGINEERED</div>
+      <p class="value-text">We develop proprietary compound formulations in-house. From moisture-resistant ABS to high-flex TPU, every material is tuned for real-world conditions.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ CONTACT ═══════════════ -->
+<div class="page" id="page-contact">
+  <div class="contact-layout">
+    <div class="contact-info">
+      <h2>GET IN<br><span>TOUCH</span></h2>
+      <p>Have a question about materials, an order, or need a custom compound? Our engineering team is here to help.</p>
+      <div class="contact-details">
+        <div class="contact-detail">
+          <div class="contact-detail-icon">📍</div>
+          <div class="contact-detail-text"><strong>Address</strong>Unit 4, Polymer Works<br>Auckland, New Zealand</div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">📧</div>
+          <div class="contact-detail-text"><strong>Email</strong>hello@formlab.io</div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">📱</div>
+          <div class="contact-detail-text"><strong>Phone</strong>+64 9 000 FORM</div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form-panel">
+      <h3>SEND A MESSAGE</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Name</label>
+          <input class="form-input" type="text" placeholder="Your name">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input class="form-input" type="email" placeholder="your@email.com">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Subject</label>
+        <input class="form-input" type="text" placeholder="Order #, material question…">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Message</label>
+        <textarea class="form-input" rows="5" placeholder="Tell us how we can help…"></textarea>
+      </div>
+      <button class="submit-btn" id="contactSubmit">SEND MESSAGE</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast">
+  <span class="toast-icon">✓</span>
+  <span id="toastMsg">Added to cart!</span>
+</div>
+
+<script>
+'use strict';
+/* ============================================================
+   FORMLAB — cart.js (merged inline)
+   ============================================================ */
+window.Cart = (() => {
+  let _items = [];
+  let _discount = 0;
+  let _promoApplied = '';
+  let _region = null;
+  const FREE_SHIP_USD = 75;
+  let dom = {};
+  let _products = [];
+
+  function mount(products, region) {
+    _products = products;
+    _region   = region;
+
+    dom = {
+      overlay:    document.getElementById('cartOverlay'),
+      sidebar:    document.getElementById('cartSidebar'),
+      itemsWrap:  document.getElementById('cartItems'),
+      footer:     document.getElementById('cartFooter'),
+      badge:      document.getElementById('cartCount'),
+      cartBtn:    document.getElementById('cartBtn'),
+      total:      document.getElementById('cartLineTotal'),
+      subtotal:   document.getElementById('cartLineSubtotal'),
+      shipping:   document.getElementById('cartLineShipping'),
+      savings:    document.getElementById('cartSavings'),
+      noteEl:     document.getElementById('cartNote'),
+      promoInput: document.getElementById('promoInput'),
+      promoBtn:   document.getElementById('promoBtn'),
+      checkoutBtn:document.getElementById('checkoutBtn'),
+      titleCount: document.getElementById('cartTitleCount'),
+    };
+
+    dom.overlay?.addEventListener('click', close);
+    document.getElementById('cartCloseBtn')?.addEventListener('click', close);
+    dom.cartBtn?.addEventListener('click', open);
+
+    dom.promoBtn?.addEventListener('click', applyPromo);
+    dom.promoInput?.addEventListener('keydown', e => { if (e.key === 'Enter') applyPromo(); });
+
+    dom.checkoutBtn?.addEventListener('click', () => {
+      if (_items.length === 0) return;
+      showToast('Redirecting to checkout…');
+    });
+
+    dom.itemsWrap?.addEventListener('click', e => {
+      const btn = e.target.closest('[data-action]');
+      if (!btn) return;
+      const action = btn.dataset.action;
+      const id = Number(btn.dataset.id);
+      if (action === 'qty-up')   changeQty(id, +1);
+      if (action === 'qty-down') changeQty(id, -1);
+      if (action === 'remove')   removeItem(id);
+    });
+
+    render();
+  }
+
+  function setRegion(region) {
+    _region = region;
+    render();
+  }
+
+  function add(productId) {
+    const product = _products.find(p => p.id === productId);
+    if (!product) return;
+    const existing = _items.find(i => i.product.id === productId);
+    if (existing) {
+      existing.qty += 1;
+    } else {
+      _items.push({ product, qty: 1 });
+    }
+    render();
+    open();
+    pulseCartBtn();
+    showToast('✓ ' + product.name + ' added to cart');
+  }
+
+  function removeItem(productId) {
+    _items = _items.filter(i => i.product.id !== productId);
+    /* Remove in-cart class from product cards */
+    document.querySelectorAll('.product-card[data-product-id="' + productId + '"]')
+      .forEach(c => c.classList.remove('in-cart'));
+    render();
+  }
+
+  function changeQty(productId, delta) {
+    const item = _items.find(i => i.product.id === productId);
+    if (!item) return;
+    item.qty = Math.max(0, item.qty + delta);
+    if (item.qty === 0) {
+      _items = _items.filter(i => i.product.id !== productId);
+      document.querySelectorAll('.product-card[data-product-id="' + productId + '"]')
+        .forEach(c => c.classList.remove('in-cart'));
+    }
+    render();
+  }
+
+  const PROMOS = {
+    'PRINT10':   0.10,
+    'FORMLAB20': 0.20,
+    'MAKER15':   0.15,
+    'FREE':      0.05,
+  };
+
+  function applyPromo() {
+    const code = (dom.promoInput?.value || '').trim().toUpperCase();
+    if (!code) return;
+    if (_promoApplied === code) { showToast('Promo already applied'); return; }
+    if (PROMOS[code]) {
+      _discount     = PROMOS[code];
+      _promoApplied = code;
+      if (dom.promoBtn) {
+        dom.promoBtn.classList.add('applied');
+        dom.promoBtn.textContent = 'APPLIED';
+      }
+      showToast('✓ ' + Math.round(_discount * 100) + '% off applied!');
+      render();
+    } else {
+      showToast('Invalid promo code');
+      dom.promoInput?.classList.add('shake');
+      setTimeout(() => dom.promoInput?.classList.remove('shake'), 500);
+    }
+  }
+
+  function open()  {
+    dom.sidebar?.classList.add('open');
+    dom.overlay?.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function close() {
+    dom.sidebar?.classList.remove('open');
+    dom.overlay?.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function salePrice(product) {
+    return product.badge === 'sale' ? product.basePrice * 0.82 : product.basePrice;
+  }
+  function linePrice(item) {
+    return salePrice(item.product) * item.qty;
+  }
+  function fmt(usd) {
+    if (!_region) return '$' + usd.toFixed(2);
+    const v   = usd * _region.rate;
+    const sym = _region.currency;
+    return _region.rate >= 100
+      ? sym + Math.round(v).toLocaleString()
+      : sym + v.toFixed(2);
+  }
+
+  function render() {
+    if (!dom.itemsWrap) return;
+
+    const totalItems   = _items.reduce((s, i) => s + i.qty, 0);
+    const subtotalUSD  = _items.reduce((s, i) => s + linePrice(i), 0);
+    const discountUSD  = subtotalUSD * _discount;
+    const afterDiscount = subtotalUSD - discountUSD;
+    const shippingUSD  = afterDiscount >= FREE_SHIP_USD ? 0 : 9.99;
+    const totalUSD     = afterDiscount + shippingUSD;
+
+    /* Badge */
+    if (dom.badge) {
+      dom.badge.textContent = totalItems;
+      dom.badge.classList.toggle('show', totalItems > 0);
+    }
+
+    /* Title count */
+    if (dom.titleCount) {
+      dom.titleCount.textContent = totalItems > 0 ? '(' + totalItems + ')' : '';
+    }
+
+    /* EMPTY STATE */
+    if (_items.length === 0) {
+      dom.itemsWrap.innerHTML = `
+        <div class="cart-empty">
+          <div class="cart-empty-icon">🧵</div>
+          <h3>YOUR CART IS EMPTY</h3>
+          <p>Add some premium filament</p>
+        </div>`;
+      if (dom.footer) dom.footer.style.display = 'none';
+      return;
+    }
+
+    /* ITEM LIST */
+    dom.itemsWrap.innerHTML = _items.map(item => {
+      const p     = item.product;
+      const line  = salePrice(p) * item.qty;
+      const oldPriceHTML = p.badge === 'sale'
+        ? `<span style="text-decoration:line-through;color:var(--muted);font-size:10px;margin-right:4px;">${fmt(p.basePrice * item.qty)}</span>`
+        : '';
+      return `
+        <div class="cart-item" data-id="${p.id}">
+          <div class="cart-item-thumb">
+            <div class="cart-thumb-spool" style="color:${p.color};"></div>
+          </div>
+          <div class="cart-item-body">
+            <div class="cart-item-name">${p.name}</div>
+            <div class="cart-item-meta">${p.cat} · ${p.dia}${p.badge ? ' · <span style="color:var(--neon2);text-transform:uppercase;">' + p.badge + '</span>' : ''}</div>
+            <div class="cart-item-controls">
+              <button class="qty-btn" data-action="qty-down" data-id="${p.id}" title="Decrease">−</button>
+              <span class="qty-display">${item.qty}</span>
+              <button class="qty-btn" data-action="qty-up"   data-id="${p.id}" title="Increase">+</button>
+              <span class="cart-item-price">${oldPriceHTML}${fmt(line)}</span>
+              <button class="cart-item-remove" data-action="remove" data-id="${p.id}" title="Remove">×</button>
+            </div>
+          </div>
+        </div>`;
+    }).join('');
+
+    /* FOOTER */
+    if (dom.footer) dom.footer.style.display = 'block';
+    if (dom.subtotal) dom.subtotal.textContent = fmt(subtotalUSD);
+
+    if (dom.savings) {
+      if (_discount > 0) {
+        dom.savings.textContent = 'PROMO (' + _promoApplied + '): −' + fmt(discountUSD);
+        dom.savings.classList.add('show');
+      } else {
+        dom.savings.classList.remove('show');
+      }
+    }
+
+    if (dom.shipping) dom.shipping.textContent = shippingUSD === 0 ? 'FREE' : fmt(shippingUSD);
+    if (dom.total)    dom.total.textContent    = fmt(totalUSD);
+
+    if (dom.noteEl) {
+      if (shippingUSD === 0) {
+        dom.noteEl.textContent = '✓ You qualify for free shipping!';
+        dom.noteEl.className   = 'cart-note free-ship';
+      } else {
+        const remaining = FREE_SHIP_USD - afterDiscount;
+        dom.noteEl.textContent = 'Add ' + fmt(remaining > 0 ? remaining : 0) + ' more for free shipping';
+        dom.noteEl.className   = 'cart-note';
+      }
+    }
+  }
+
+  function pulseCartBtn() {
+    if (!dom.cartBtn) return;
+    dom.cartBtn.classList.remove('pulse');
+    void dom.cartBtn.offsetWidth;
+    dom.cartBtn.classList.add('pulse');
+    dom.cartBtn.addEventListener('animationend', () => dom.cartBtn.classList.remove('pulse'), { once: true });
+  }
+
+  function showToast(msg) {
+    const el  = document.getElementById('toast');
+    const txt = document.getElementById('toastMsg');
+    if (!el || !txt) return;
+    txt.textContent = msg;
+    el.classList.remove('show');
+    void el.offsetWidth;
+    el.classList.add('show');
+    clearTimeout(el._timer);
+    el._timer = setTimeout(() => el.classList.remove('show'), 2800);
+  }
+
+  return { mount, add, removeItem, changeQty, open, close, setRegion, showToast };
+})();
+
+/* ============================================================
+   FORMLAB — main.js (inline)
+   ============================================================ */
+'use strict';
+
+const REGIONS = [
+  { code:'MN', flag:'🇲🇳', label:'Mongolia',  currency:'₮',  rate:3500  },
+  { code:'US', flag:'🇺🇸', label:'USA',        currency:'$',  rate:1     },
+  { code:'GB', flag:'🇬🇧', label:'UK',         currency:'£',  rate:0.79  },
+  { code:'DE', flag:'🇩🇪', label:'Europe',     currency:'€',  rate:0.92  },
+  { code:'AU', flag:'🇦🇺', label:'Australia',  currency:'A$', rate:1.55  },
+  { code:'JP', flag:'🇯🇵', label:'Japan',      currency:'¥',  rate:155   },
+  { code:'KR', flag:'🇰🇷', label:'Korea',      currency:'₩',  rate:1350  },
+  { code:'CN', flag:'🇨🇳', label:'China',      currency:'¥',  rate:7.2   },
+  { code:'IN', flag:'🇮🇳', label:'India',      currency:'₹',  rate:83    },
+  { code:'BR', flag:'🇧🇷', label:'Brazil',     currency:'R$', rate:5.05  },
+];
+let region = REGIONS[0];
+
+const PRODUCTS = [
+  // ── PLA (12) ──────────────────────────────────────────────────────────────
+  { id:1,  name:'PLA PRO',         cat:'PLA',         basePrice:24.99, desc:'Matte finish · 1kg · ultra-low warp',           badge:'new',  dia:'1.75mm', color:'#00f5d4' },
+  { id:2,  name:'PLA SILK',        cat:'PLA',         basePrice:29.99, desc:'Silk gloss · dual-colour pearlescent blend',     badge:'',     dia:'1.75mm', color:'#f7c59f' },
+  { id:3,  name:'PLA MATTE',       cat:'PLA',         basePrice:22.99, desc:'Smooth matte finish · 16 vibrant colours',       badge:'',     dia:'1.75mm', color:'#6ee7b7' },
+  { id:4,  name:'PLA GALAXY',      cat:'PLA',         basePrice:27.99, desc:'Glitter-infused · deep-space sparkle effect',    badge:'new',  dia:'1.75mm', color:'#818cf8' },
+  { id:5,  name:'PLA GLOW',        cat:'PLA',         basePrice:26.99, desc:'Phosphorescent · charges in daylight',           badge:'',     dia:'1.75mm', color:'#a3e635' },
+  { id:6,  name:'PLA RAINBOW',     cat:'PLA',         basePrice:31.99, desc:'Multi-colour gradient · single spool',           badge:'new',  dia:'1.75mm', color:'#f472b6' },
+  { id:7,  name:'PLA MARBLE',      cat:'PLA',         basePrice:28.99, desc:'Marble-vein composite · realistic stone look',   badge:'',     dia:'1.75mm', color:'#e2e8f0' },
+  { id:8,  name:'PLA TRANS',       cat:'PLA',         basePrice:23.99, desc:'Crystal-clear transparent · light-pipe ready',   badge:'',     dia:'1.75mm', color:'#bae6fd' },
+  { id:9,  name:'PLA SPEED',       cat:'PLA',         basePrice:34.99, desc:'High-flow · optimised for 300mm/s+',             badge:'pro',  dia:'1.75mm', color:'#fb923c' },
+  { id:10, name:'PLA TOUGH+',      cat:'PLA',         basePrice:32.99, desc:'Impact-modified · ABS-level toughness',          badge:'',     dia:'1.75mm', color:'#34d399' },
+  { id:11, name:'PLA WOOD',        cat:'PLA',         basePrice:28.99, desc:'Real wood fibre composite · sandable',           badge:'',     dia:'1.75mm', color:'#92400e' },
+  { id:12, name:'PLA METAL',       cat:'PLA',         basePrice:36.99, desc:'Stainless-look metallic finish · polishable',    badge:'',     dia:'1.75mm', color:'#6b7280' },
+
+  // ── ABS / ASA (8) ─────────────────────────────────────────────────────────
+  { id:13, name:'ABS TOUGH',       cat:'ABS/ASA',     basePrice:21.99, desc:'High-impact · low odour formulation',            badge:'',     dia:'1.75mm', color:'#9ca3af' },
+  { id:14, name:'ABS HEAT',        cat:'ABS/ASA',     basePrice:24.99, desc:'HDT 100 °C · enclosure-optimised',               badge:'',     dia:'1.75mm', color:'#fca5a5' },
+  { id:15, name:'ABS CF',          cat:'ABS/ASA',     basePrice:38.99, desc:'Carbon-filled ABS · stiff & light',              badge:'pro',  dia:'1.75mm', color:'#1e293b' },
+  { id:16, name:'ASA UV',          cat:'ABS/ASA',     basePrice:27.99, desc:'UV stable · outdoor-grade · 2.85mm option',      badge:'new',  dia:'2.85mm', color:'#f97316' },
+  { id:17, name:'ASA MATTE',       cat:'ABS/ASA',     basePrice:26.99, desc:'Matte ASA · no sheen under sunlight',            badge:'',     dia:'1.75mm', color:'#78716c' },
+  { id:18, name:'ASA CF',          cat:'ABS/ASA',     basePrice:41.99, desc:'Carbon-reinforced ASA · UV + impact resistant',  badge:'pro',  dia:'1.75mm', color:'#292524' },
+  { id:19, name:'ABS+ RAPID',      cat:'ABS/ASA',     basePrice:23.99, desc:'Fast-print ABS · reduced warping geometry',      badge:'sale', dia:'1.75mm', color:'#c4b5fd' },
+  { id:20, name:'ASA TRANSP',      cat:'ABS/ASA',     basePrice:29.99, desc:'Semi-transparent ASA · outdoor-safe clarity',    badge:'',     dia:'2.85mm', color:'#fed7aa' },
+
+  // ── PETG (8) ──────────────────────────────────────────────────────────────
+  { id:21, name:'PETG CLEAR',      cat:'PETG',        basePrice:26.99, desc:'Crystal clear · food-contact rated',             badge:'',     dia:'1.75mm', color:'#60a5fa' },
+  { id:22, name:'PETG CF',         cat:'PETG',        basePrice:34.99, desc:'Carbon-fibre reinforced · stiff & printable',    badge:'pro',  dia:'1.75mm', color:'#374151' },
+  { id:23, name:'PETG GF',         cat:'PETG',        basePrice:36.99, desc:'Glass-fibre filled PETG · dimensional stable',   badge:'pro',  dia:'1.75mm', color:'#d1d5db' },
+  { id:24, name:'PETG HI-TEMP',    cat:'PETG',        basePrice:31.99, desc:'HDT 85 °C · sterilisation-safe grade',           badge:'new',  dia:'1.75mm', color:'#5eead4' },
+  { id:25, name:'PETG FLEX',       cat:'PETG',        basePrice:29.99, desc:'Semi-flex PETG · 10% elongation at break',       badge:'',     dia:'1.75mm', color:'#a78bfa' },
+  { id:26, name:'PETG MATTE',      cat:'PETG',        basePrice:27.99, desc:'Silky matte PETG · clean layer lines',           badge:'',     dia:'1.75mm', color:'#86efac' },
+  { id:27, name:'PETG SILK',       cat:'PETG',        basePrice:30.99, desc:'Metallic-silk sheen · PETG durability',          badge:'new',  dia:'1.75mm', color:'#fde68a' },
+  { id:28, name:'PETG ESD',        cat:'PETG',        basePrice:44.99, desc:'ESD-safe · electronics enclosure rated',         badge:'pro',  dia:'1.75mm', color:'#4b5563' },
+
+  // ── Flex / TPU (6) ────────────────────────────────────────────────────────
+  { id:29, name:'TPU FLEX 95A',    cat:'Flex',        basePrice:31.99, desc:'Shore 95A · flexible & highly durable',          badge:'',     dia:'1.75mm', color:'#7b2fff' },
+  { id:30, name:'TPU SOFT 87A',    cat:'Flex',        basePrice:33.99, desc:'Shore 87A · ultra-soft, skin-safe grade',        badge:'new',  dia:'1.75mm', color:'#a78bfa' },
+  { id:31, name:'TPU ULTRA 83A',   cat:'Flex',        basePrice:37.99, desc:'Shore 83A · gel-like feel · anti-vibration',     badge:'',     dia:'1.75mm', color:'#f9a8d4' },
+  { id:32, name:'TPU SPEED',       cat:'Flex',        basePrice:38.99, desc:'Low-friction TPU · direct-drive & Bowden safe',  badge:'pro',  dia:'1.75mm', color:'#fb7185' },
+  { id:33, name:'TPE RUBBER',      cat:'Flex',        basePrice:35.99, desc:'True rubber-like feel · 60A hardness',           badge:'new',  dia:'1.75mm', color:'#4ade80' },
+  { id:34, name:'TPU CF',          cat:'Flex',        basePrice:42.99, desc:'Carbon-fibre TPU · flex + stiffness hybrid',     badge:'pro',  dia:'1.75mm', color:'#1c1917' },
+
+  // ── Engineering (10) ──────────────────────────────────────────────────────
+  { id:35, name:'NYLON PA6',       cat:'Engineering', basePrice:44.99, desc:'Tough nylon · low friction · self-lubricating',  badge:'pro',  dia:'1.75mm', color:'#d1d5db' },
+  { id:36, name:'NYLON PA12',      cat:'Engineering', basePrice:49.99, desc:'Low moisture uptake · flexible nylon',           badge:'pro',  dia:'1.75mm', color:'#e2e8f0' },
+  { id:37, name:'NYLON CF',        cat:'Engineering', basePrice:59.99, desc:'Carbon-fibre PA6 · aerospace-grade stiffness',   badge:'pro',  dia:'1.75mm', color:'#0f172a' },
+  { id:38, name:'NYLON GF',        cat:'Engineering', basePrice:54.99, desc:'Glass-filled nylon · bearing-grade surface',     badge:'pro',  dia:'1.75mm', color:'#94a3b8' },
+  { id:39, name:'PC BLEND',        cat:'Engineering', basePrice:49.99, desc:'Polycarbonate blend · HDT 110 °C rated',         badge:'pro',  dia:'1.75mm', color:'#67e8f9' },
+  { id:40, name:'PC PURE',         cat:'Engineering', basePrice:64.99, desc:'Pure polycarbonate · optical clarity + toughness',badge:'pro', dia:'1.75mm', color:'#bae6fd' },
+  { id:41, name:'PC-ABS',          cat:'Engineering', basePrice:52.99, desc:'PC/ABS alloy · best-of-both engineering blend',  badge:'new',  dia:'1.75mm', color:'#7dd3fc' },
+  { id:42, name:'PEEK',            cat:'Engineering', basePrice:129.99,desc:'PEEK polymer · 250 °C continuous service',       badge:'pro',  dia:'1.75mm', color:'#fbbf24' },
+  { id:43, name:'POM DELRIN',      cat:'Engineering', basePrice:72.99, desc:'Acetal homopolymer · gear-grade lubricity',      badge:'pro',  dia:'1.75mm', color:'#f1f5f9' },
+  { id:44, name:'ULTEM PEI',       cat:'Engineering', basePrice:109.99,desc:'PEI / Ultem · 170 °C HDT · flame-retardant',     badge:'pro',  dia:'1.75mm', color:'#d97706' },
+
+  // ── Specialty (8) ─────────────────────────────────────────────────────────
+  { id:45, name:'PLA CONDUCTIVE',  cat:'Specialty',   basePrice:42.99, desc:'Electrically conductive · sensor printing',      badge:'pro',  dia:'1.75mm', color:'#334155' },
+  { id:46, name:'PLA MAGNETIC',    cat:'Specialty',   basePrice:38.99, desc:'Iron-filled · post-process oxidise effect',      badge:'',     dia:'1.75mm', color:'#78350f' },
+  { id:47, name:'PLA COLOUR TEMP', cat:'Specialty',   basePrice:31.99, desc:'Thermochromic · colour shifts with temperature', badge:'new',  dia:'1.75mm', color:'#f0abfc' },
+  { id:48, name:'PLA UV-COLOUR',   cat:'Specialty',   basePrice:29.99, desc:'Photochromic · changes colour in UV light',      badge:'new',  dia:'1.75mm', color:'#c084fc' },
+  { id:49, name:'PLA STONE',       cat:'Specialty',   basePrice:27.99, desc:'Rock-grain composite · sandable matte stone',    badge:'',     dia:'1.75mm', color:'#a8a29e' },
+  { id:50, name:'PLA BRONZE',      cat:'Specialty',   basePrice:34.99, desc:'Real bronze powder · polishes to mirror shine',  badge:'',     dia:'1.75mm', color:'#b45309' },
+  { id:51, name:'PLA COPPER',      cat:'Specialty',   basePrice:34.99, desc:'Copper-particle fill · patina-able surface',     badge:'',     dia:'1.75mm', color:'#d97706' },
+  { id:52, name:'PLA CERAMIC',     cat:'Specialty',   basePrice:36.99, desc:'Ceramic-bead composite · smooth white surface',  badge:'new',  dia:'1.75mm', color:'#fafaf9' },
+
+  // ── Resin (6) ─────────────────────────────────────────────────────────────
+  { id:53, name:'RESIN TOUGH',     cat:'Resin',       basePrice:39.99, desc:'500ml engineering resin · 405nm · ABS-like',     badge:'new',  dia:'405nm',  color:'#fbbf24' },
+  { id:54, name:'RESIN CLEAR',     cat:'Resin',       basePrice:37.99, desc:'Water-clear optical resin · 405nm',              badge:'',     dia:'405nm',  color:'#bae6fd' },
+  { id:55, name:'RESIN FLEX',      cat:'Resin',       basePrice:43.99, desc:'Flexible MSLA resin · Shore 60A · 405nm',        badge:'',     dia:'405nm',  color:'#a3e635' },
+  { id:56, name:'RESIN DENTAL',    cat:'Resin',       basePrice:74.99, desc:'Class II biocompatible · dental / medical',      badge:'pro',  dia:'405nm',  color:'#fef9c3' },
+  { id:57, name:'RESIN CASTABLE',  cat:'Resin',       basePrice:64.99, desc:'Zero ash · lost-wax casting · jewellery grade',  badge:'pro',  dia:'405nm',  color:'#fde68a' },
+  { id:58, name:'RESIN 8K',        cat:'Resin',       basePrice:49.99, desc:'8K resolution formula · ultra-fine detail',      badge:'new',  dia:'405nm',  color:'#f0fdf4' },
+
+  // ── Support (6) ───────────────────────────────────────────────────────────
+  { id:59, name:'HIPS SUPPORT',    cat:'Support',     basePrice:19.99, desc:'LIMONENE-soluble · ABS-compatible support',      badge:'sale', dia:'1.75mm', color:'#d1fae5' },
+  { id:60, name:'PVA SOLUBLE',     cat:'Support',     basePrice:54.99, desc:'Water-soluble · PLA / PETG-compatible',          badge:'sale', dia:'1.75mm', color:'#bfdbfe' },
+  { id:61, name:'BVOH SOLUBLE',    cat:'Support',     basePrice:64.99, desc:'Fast-dissolve BVOH · nylon-compatible support',  badge:'pro',  dia:'1.75mm', color:'#ccfbf1' },
+  { id:62, name:'WIPE TOWER',      cat:'Support',     basePrice:17.99, desc:'Transition purge filament · multi-material rigs',badge:'sale', dia:'1.75mm', color:'#f3f4f6' },
+  { id:63, name:'PVA 2.85',        cat:'Support',     basePrice:57.99, desc:'2.85mm PVA · Ultimaker-format water-soluble',    badge:'',     dia:'2.85mm', color:'#dbeafe' },
+  { id:64, name:'BVOH 2.85',       cat:'Support',     basePrice:67.99, desc:'2.85mm BVOH · premium fast-dissolve support',    badge:'pro',  dia:'2.85mm', color:'#a7f3d0' },
+];
+
+function fmt(usd) {
+  const v = usd * region.rate;
+  return region.rate >= 100
+    ? region.currency + Math.round(v).toLocaleString()
+    : region.currency + v.toFixed(2);
+}
+
+function effectivePrice(p) {
+  return p.badge === 'sale' ? p.basePrice * 0.82 : p.basePrice;
+}
+
+function productCardHTML(p) {
+  const saleP = effectivePrice(p);
+  const priceHTML = p.badge === 'sale'
+    ? `<span class="old">${fmt(p.basePrice)}</span>${fmt(saleP)}`
+    : fmt(p.basePrice);
+  const badgeHTML = p.badge
+    ? `<div class="product-badge ${p.badge}">${p.badge.toUpperCase()}</div>` : '';
+  return `
+    <div class="product-card" data-product-id="${p.id}">
+      <div class="product-img">
+        ${badgeHTML}
+        <div class="in-cart-badge" id="inCartBadge-${p.id}">IN CART</div>
+        <div class="spool-vis" style="color:${p.color};"></div>
+      </div>
+      <div class="product-info">
+        <div class="product-category">${p.cat} · ${p.dia}</div>
+        <div class="product-name">${p.name}</div>
+        <div class="product-desc">${p.desc}</div>
+        <div class="product-footer">
+          <div class="product-price" id="price-${p.id}">${priceHTML}</div>
+          <button class="add-btn" data-add-id="${p.id}" title="Add to cart">+</button>
+        </div>
+      </div>
+    </div>`;
+}
+
+function renderFeatured() {
+  const el = document.getElementById('featuredGrid');
+  if (el) el.innerHTML = PRODUCTS.slice(0, 4).map(productCardHTML).join('');
+}
+
+/* ── Filter state ─────────────────────────────────────────────────────────── */
+const filterState = { cats: new Set(), prices: new Set(), dias: new Set() };
+
+/* Price buckets in USD — labels are rebuilt dynamically per region */
+const PRICE_BUCKETS = [
+  { key:'u25',  label: () => `Under ${fmt(25)}`,           test: p => effectivePrice(p) < 25 },
+  { key:'25-45',label: () => `${fmt(25)} – ${fmt(45)}`,    test: p => effectivePrice(p) >= 25 && effectivePrice(p) <= 45 },
+  { key:'45-75',label: () => `${fmt(45)} – ${fmt(75)}`,    test: p => effectivePrice(p) > 45  && effectivePrice(p) <= 75 },
+  { key:'o75',  label: () => `Over ${fmt(75)}`,            test: p => effectivePrice(p) > 75 },
+];
+
+function getFilteredSorted() {
+  let list = [...PRODUCTS];
+
+  /* Category */
+  if (filterState.cats.size > 0)
+    list = list.filter(p => filterState.cats.has(p.cat));
+
+  /* Price bucket */
+  if (filterState.prices.size > 0)
+    list = list.filter(p => {
+      return [...filterState.prices].some(key => {
+        const b = PRICE_BUCKETS.find(b => b.key === key);
+        return b && b.test(p);
+      });
+    });
+
+  /* Diameter */
+  if (filterState.dias.size > 0)
+    list = list.filter(p => filterState.dias.has(p.dia));
+
+  /* Sort */
+  const sortVal = document.getElementById('sortSelect')?.value || '';
+  if (sortVal.includes('Low–High'))  list.sort((a,b) => effectivePrice(a) - effectivePrice(b));
+  if (sortVal.includes('High–Low'))  list.sort((a,b) => effectivePrice(b) - effectivePrice(a));
+  if (sortVal.includes('Newest'))    list.sort((a,b) => (b.badge==='new'?1:0) - (a.badge==='new'?1:0));
+
+  return list;
+}
+
+function renderShop() {
+  const list = getFilteredSorted();
+  const el = document.getElementById('shopGrid');
+  if (el) {
+    if (list.length === 0) {
+      el.innerHTML = `<div style="grid-column:1/-1;padding:60px 0;text-align:center;font-family:'DM Mono',monospace;font-size:13px;color:var(--muted);">No products match your filters.</div>`;
+    } else {
+      el.innerHTML = list.map(productCardHTML).join('');
+    }
+  }
+  const c = document.getElementById('shopCount');
+  if (c) c.textContent = list.length + ' of ' + PRODUCTS.length + ' Products';
+}
+
+function refreshPrices() {
+  /* Re-render shop (handles currency change in price filters too) */
+  buildPriceFilters();
+  renderShop();
+  /* Also update featured grid prices */
+  PRODUCTS.slice(0,4).forEach(p => {
+    const el = document.getElementById('price-' + p.id);
+    if (!el) return;
+    const saleP = effectivePrice(p);
+    el.innerHTML = p.badge === 'sale'
+      ? `<span class="old">${fmt(p.basePrice)}</span>${fmt(saleP)}`
+      : fmt(p.basePrice);
+  });
+}
+
+function buildPriceFilters() {
+  const wrap = document.getElementById('filterPrices');
+  if (!wrap) return;
+  wrap.innerHTML = PRICE_BUCKETS.map(b => {
+    const checked = filterState.prices.has(b.key) ? ' checked' : '';
+    return `<div class="filter-opt${checked}" data-filter-price="${b.key}">
+      <div class="filter-cb">✓</div>${b.label()}
+    </div>`;
+  }).join('');
+}
+
+function buildFilters() {
+  /* Categories */
+  const cats = [...new Set(PRODUCTS.map(p => p.cat))];
+  document.getElementById('filterCats').innerHTML = cats.map(v =>
+    `<div class="filter-opt" data-filter-cat="${v}">
+       <div class="filter-cb">✓</div>${v}
+     </div>`).join('');
+
+  /* Price ranges */
+  buildPriceFilters();
+
+  /* Diameters */
+  const dias = [...new Set(PRODUCTS.map(p => p.dia))];
+  document.getElementById('filterDias').innerHTML = dias.map(v =>
+    `<div class="filter-opt" data-filter-dia="${v}">
+       <div class="filter-cb">✓</div>${v}
+     </div>`).join('');
+
+  /* Attach delegated listener once */
+  document.getElementById('filterCats')?.addEventListener('click', e => {
+    const opt = e.target.closest('[data-filter-cat]');
+    if (!opt) return;
+    const v = opt.dataset.filterCat;
+    opt.classList.toggle('checked');
+    filterState.cats.has(v) ? filterState.cats.delete(v) : filterState.cats.add(v);
+    renderShop();
+  });
+  document.getElementById('filterPrices')?.addEventListener('click', e => {
+    const opt = e.target.closest('[data-filter-price]');
+    if (!opt) return;
+    const v = opt.dataset.filterPrice;
+    opt.classList.toggle('checked');
+    filterState.prices.has(v) ? filterState.prices.delete(v) : filterState.prices.add(v);
+    renderShop();
+  });
+  document.getElementById('filterDias')?.addEventListener('click', e => {
+    const opt = e.target.closest('[data-filter-dia]');
+    if (!opt) return;
+    const v = opt.dataset.filterDia;
+    opt.classList.toggle('checked');
+    filterState.dias.has(v) ? filterState.dias.delete(v) : filterState.dias.add(v);
+    renderShop();
+  });
+
+  /* Sort */
+  document.getElementById('sortSelect')?.addEventListener('change', renderShop);
+}
+
+function buildRegionDropdown() {
+  document.getElementById('regionDropdown').innerHTML = REGIONS.map(r => `
+    <div class="region-opt ${r.code === region.code ? 'active':''}" data-region="${r.code}">
+      <span>${r.flag}</span>
+      <div class="ri">
+        <span>${r.label}</span>
+        <span>${r.currency}</span>
+      </div>
+    </div>`).join('');
+}
+
+function toggleRegion() {
+  document.getElementById('regionDropdown').classList.toggle('open');
+}
+
+function selectRegion(code) {
+  region = REGIONS.find(r => r.code === code) || REGIONS[0];
+  document.getElementById('regionFlag').textContent  = region.flag;
+  document.getElementById('regionLabel').textContent = region.label;
+  document.getElementById('regionDropdown').classList.remove('open');
+  buildRegionDropdown();
+  buildPriceFilters(); // re-label price buckets in the current currency
+  refreshPrices();
+  Cart.setRegion(region);
+}
+
+document.getElementById('regionBtn').addEventListener('click', toggleRegion);
+document.addEventListener('click', e => {
+  const btn = document.getElementById('regionBtn');
+  const dd  = document.getElementById('regionDropdown');
+  if (!btn.contains(e.target) && !dd.contains(e.target)) dd.classList.remove('open');
+});
+document.getElementById('regionDropdown').addEventListener('click', e => {
+  const opt = e.target.closest('[data-region]');
+  if (opt) selectRegion(opt.dataset.region);
+});
+
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  const pageEl = document.getElementById('page-' + page);
+  const navEl  = document.getElementById('nav-' + page);
+  if (pageEl) pageEl.classList.add('active');
+  if (navEl)  navEl.classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+document.addEventListener('click', e => {
+  const pageTarget = e.target.closest('[data-page]');
+  if (pageTarget) {
+    e.preventDefault();
+    showPage(pageTarget.dataset.page);
+    return;
+  }
+
+  const addBtn = e.target.closest('[data-add-id]');
+  if (addBtn) {
+    const id = Number(addBtn.dataset.addId);
+    Cart.add(id);
+    const card = addBtn.closest('.product-card');
+    if (card) card.classList.add('in-cart');
+    return;
+  }
+});
+
+document.getElementById('contactSubmit')?.addEventListener('click', () => {
+  Cart.showToast('Message sent!');
+});
+
+/* ── Custom cursor ──────────────────────── */
+(function() {
+  const cur  = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    cur.style.left  = e.clientX + 'px';
+    cur.style.top   = e.clientY + 'px';
+    rx = e.clientX; ry = e.clientY;
+  });
+
+  (function animRing() {
+    ring.style.left = rx + 'px';
+    ring.style.top  = ry + 'px';
+    requestAnimationFrame(animRing);
+  })();
+
+  document.addEventListener('mouseover', e => {
+    if (e.target.closest('button,a,.product-card,.region-opt,.filter-opt,.social-link,select,.add-btn,.qty-btn,.cart-item-remove,.checkout-btn')) {
+      cur.classList.add('big'); ring.classList.add('big');
+    }
+  });
+  document.addEventListener('mouseout', e => {
+    if (e.target.closest('button,a,.product-card,.region-opt,.filter-opt,.social-link,select,.add-btn,.qty-btn,.cart-item-remove,.checkout-btn')) {
+      cur.classList.remove('big'); ring.classList.remove('big');
+    }
+  });
+})();
+
+/* ── Scroll animations ──────────────────── */
+const fadeObs = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) setTimeout(() => e.target.classList.add('visible'), i * 80);
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-up').forEach(el => fadeObs.observe(el));
+
+/* ── INIT ───────────────────────────────── */
+buildRegionDropdown();
+buildFilters();
+renderFeatured();
+renderShop();
+Cart.mount(PRODUCTS, region);
+</script>
+</body>
+</html>

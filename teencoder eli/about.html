@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FormLab — Бидний тухай</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- REGION OVERLAY -->
+<div id="regionOverlay">
+  <div class="region-modal">
+    <div class="region-logo">FORMLAB</div>
+    <div class="region-tagline">3D Printing Filament</div>
+    <div class="region-select-title" data-t="selectRegion">Бүс нутгаа сонгоно уу</div>
+    <div class="region-grid">
+      <button class="region-btn" data-code="MN"><span class="flag">🇲🇳</span>Монгол</button>
+      <button class="region-btn" data-code="US"><span class="flag">🇺🇸</span>USA</button>
+      <button class="region-btn" data-code="CN"><span class="flag">🇨🇳</span>中国</button>
+      <button class="region-btn" data-code="JP"><span class="flag">🇯🇵</span>日本</button>
+      <button class="region-btn" data-code="KR"><span class="flag">🇰🇷</span>한국</button>
+      <button class="region-btn" data-code="RU"><span class="flag">🇷🇺</span>Россия</button>
+      <button class="region-btn" data-code="DE"><span class="flag">🇩🇪</span>Deutschland</button>
+    </div>
+    <button id="regionContinueBtn" data-t="continueBtn">Үргэлжлүүлэх</button>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="index.html" class="nav-logo">FORMLAB</a>
+  <ul class="nav-links">
+    <li><a href="index.html" class="nav-link" data-t="home">Нүүр</a></li>
+    <li><a href="shop.html" class="nav-link" data-t="shop">Дэлгүүр</a></li>
+    <li><a href="bundles.html" class="nav-link" data-t="bundles">Багц</a></li>
+    <li><a href="about.html" class="nav-link" data-t="about">Бидний тухай</a></li>
+    <li><a href="contact.html" class="nav-link" data-t="contact">Холбоо барих</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="nav-region-btn" onclick="showRegionSelector()" data-region-display>🇲🇳 MNT</button>
+    <button class="cart-btn" id="cartToggle">🛒<span class="cart-count">0</span></button>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html" class="nav-link" data-t="home">Нүүр</a>
+  <a href="shop.html" class="nav-link" data-t="shop">Дэлгүүр</a>
+  <a href="bundles.html" class="nav-link" data-t="bundles">Багц</a>
+  <a href="about.html" class="nav-link" data-t="about">Бидний тухай</a>
+  <a href="contact.html" class="nav-link" data-t="contact">Холбоо барих</a>
+</div>
+
+<main>
+  <!-- ABOUT HERO -->
+  <section class="about-hero">
+    <div class="container">
+      <div class="about-grid">
+        <div>
+          <div class="about-overline" data-t="about">Бидний тухай</div>
+          <h1 class="about-title">МОНГОЛЫН<br><span class="text-accent">3D ИРЭЭДҮЙ</span></h1>
+          <p class="about-text">FormLab нь 2024 онд Улаанбаатар хотод үүсгэн байгуулагдсан Монголын анхны мэргэжлийн 3D хэвлэлийн филамент дэлгүүр юм.</p>
+          <p class="about-text">Бид орон нутгийн инженер, дизайнер, уран бүтээлчдэд дэлхийн чанарын материал хүргэхийн тулд ажилладаг. Манай зорилго бол Монголын 3D хэвлэлийн технологийг дэлхийн түвшинд хүргэх явдал юм.</p>
+          <a href="shop.html" class="btn-primary" style="display:inline-flex;margin-top:24px;">Дэлгүүр рүү очих →</a>
+        </div>
+        <div class="about-visual">
+          <div class="about-stat-card">
+            <div class="about-stat-num">2024</div>
+            <div class="about-stat-label">Үүсгэн байгуулагдсан он</div>
+          </div>
+          <div class="about-stat-card">
+            <div class="about-stat-num">64+</div>
+            <div class="about-stat-label">Бүтээгдэхүүн</div>
+          </div>
+          <div class="about-stat-card">
+            <div class="about-stat-num">500+</div>
+            <div class="about-stat-label">Хэрэглэгч</div>
+          </div>
+          <div class="about-stat-card">
+            <div class="about-stat-num">7</div>
+            <div class="about-stat-label">Брэнд</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALUES -->
+  <section class="values-section">
+    <div class="container">
+      <p class="section-sub" style="text-align:center;margin-bottom:8px;">Бидний үнэт зүйлс</p>
+      <h2 class="section-title" style="text-align:center;">ЯАГААД<br><span class="text-accent">FORMLAB?</span></h2>
+      <div class="values-grid">
+        <div class="value-card">
+          <div class="value-icon">🏆</div>
+          <div class="value-name">Чанар</div>
+          <div class="value-desc">Бид зөвхөн шалгагдсан, өндөр чанарын материал нийлүүлдэг. ISO стандартын дагуу.</div>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">🚀</div>
+          <div class="value-name">Хурд</div>
+          <div class="value-desc">Улаанбаатарт 24 цагт, бусад аймгуудад 3-5 өдрийн дотор хүргэлт хийдэг.</div>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">🌍</div>
+          <div class="value-name">Олон улс</div>
+          <div class="value-desc">7 орны 5 валютаар төлбөр хийх боломжтой. Олон улсын хэрэглэгчдэд нээлттэй.</div>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">💡</div>
+          <div class="value-name">Инноваци</div>
+          <div class="value-desc">Хамгийн сүүлийн үеийн материалуудыг хамгийн түрүүнд Монголд нийлүүлдэг.</div>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">🛡️</div>
+          <div class="value-name">Баталгаа</div>
+          <div class="value-desc">Бүх бүтээгдэхүүнд 100% чанарын баталгаа өгдөг. Буцааж авах боломжтой.</div>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">🤝</div>
+          <div class="value-name">Дэмжлэг</div>
+          <div class="value-desc">Манай мэргэжилтнүүд долоо хоногийн 7 өдөр, өдрийн 9-18 цагт танд зөвлөгөө өгөхөд бэлэн.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section style="padding:80px 0;">
+    <div class="container">
+      <p class="section-sub" style="text-align:center;margin-bottom:8px;">Манай баг</p>
+      <h2 class="section-title" style="text-align:center;margin-bottom:48px;">МЭРГЭЖИЛТНҮҮД</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:24px;">
+        <div style="background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius-lg);padding:32px 20px;text-align:center;">
+          <div style="width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:28px;">👨‍💻</div>
+          <div style="font-family:var(--font-display);font-size:20px;margin-bottom:4px;">Болд Д.</div>
+          <div style="font-size:11px;color:var(--text2);letter-spacing:2px;text-transform:uppercase;">Үүсгэн байгуулагч</div>
+        </div>
+        <div style="background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius-lg);padding:32px 20px;text-align:center;">
+          <div style="width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,#1e88e5,#7b1fa2);margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:28px;">👩‍🔬</div>
+          <div style="font-family:var(--font-display);font-size:20px;margin-bottom:4px;">Энхжин Т.</div>
+          <div style="font-size:11px;color:var(--text2);letter-spacing:2px;text-transform:uppercase;">Материалын инженер</div>
+        </div>
+        <div style="background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius-lg);padding:32px 20px;text-align:center;">
+          <div style="width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,#43a047,#1e88e5);margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:28px;">👨‍🎨</div>
+          <div style="font-family:var(--font-display);font-size:20px;margin-bottom:4px;">Ганбаатар Б.</div>
+          <div style="font-size:11px;color:var(--text2);letter-spacing:2px;text-transform:uppercase;">Дизайн, Маркетинг</div>
+        </div>
+        <div style="background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius-lg);padding:32px 20px;text-align:center;">
+          <div style="width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,#fdd835,#ff6f00);margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:28px;">📦</div>
+          <div style="font-family:var(--font-display);font-size:20px;margin-bottom:4px;">Солонго Н.</div>
+          <div style="font-size:11px;color:var(--text2);letter-spacing:2px;text-transform:uppercase;">Логистик</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- CART DRAWER -->
+<div id="cartOverlay"></div>
+<div id="cartDrawer">
+  <div class="cart-header">
+    <h2 data-t="cart">Сагс</h2>
+    <button class="cart-close-btn" id="cartClose">✕</button>
+  </div>
+  <div id="cartItemsList"></div>
+  <div class="cart-footer">
+    <div id="cartTotal"></div>
+    <div class="cart-actions">
+      <button class="btn-clear" id="clearCartBtn" data-t="removeAll">Бүгдийг устгах</button>
+      <button class="btn-checkout" data-t="checkout">Захиалах</button>
+    </div>
+  </div>
+</div>
+<div id="cartToast">
+  <div class="toast-msg"></div>
+  <div class="toast-name"></div>
+  <a href="javascript:void(0)" class="toast-link" onclick="document.getElementById('cartToggle').click()"></a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">FORMLAB</div>
+        <p class="footer-desc">Монголын анхны мэргэжлийн 3D хэвлэлийн филамент дэлгүүр.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Холбоос</div>
+        <div class="footer-links">
+          <a href="index.html">Нүүр</a>
+          <a href="shop.html">Дэлгүүр</a>
+          <a href="bundles.html">Багц</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Компани</div>
+        <div class="footer-links">
+          <a href="about.html">Бидний тухай</a>
+          <a href="contact.html">Холбоо барих</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Холбоо барих</div>
+        <div class="footer-links">
+          <a href="mailto:info@formlab.mn">info@formlab.mn</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2024 FormLab Mongolia.</span>
+      <span style="color:var(--accent);">FORMLAB</span>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+<script>
+  document.getElementById('hamburger').addEventListener('click', () => {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  });
+</script>
+</body>
+</html>

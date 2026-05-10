@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FormLab — Багц</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- REGION OVERLAY -->
+<div id="regionOverlay">
+  <div class="region-modal">
+    <div class="region-logo">FORMLAB</div>
+    <div class="region-tagline">3D Printing Filament</div>
+    <div class="region-select-title" data-t="selectRegion">Бүс нутгаа сонгоно уу</div>
+    <div class="region-grid">
+      <button class="region-btn" data-code="MN"><span class="flag">🇲🇳</span>Монгол</button>
+      <button class="region-btn" data-code="US"><span class="flag">🇺🇸</span>USA</button>
+      <button class="region-btn" data-code="CN"><span class="flag">🇨🇳</span>中国</button>
+      <button class="region-btn" data-code="JP"><span class="flag">🇯🇵</span>日本</button>
+      <button class="region-btn" data-code="KR"><span class="flag">🇰🇷</span>한국</button>
+      <button class="region-btn" data-code="RU"><span class="flag">🇷🇺</span>Россия</button>
+      <button class="region-btn" data-code="DE"><span class="flag">🇩🇪</span>Deutschland</button>
+    </div>
+    <button id="regionContinueBtn" data-t="continueBtn">Үргэлжлүүлэх</button>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="index.html" class="nav-logo">FORMLAB</a>
+  <ul class="nav-links">
+    <li><a href="index.html" class="nav-link" data-t="home">Нүүр</a></li>
+    <li><a href="shop.html" class="nav-link" data-t="shop">Дэлгүүр</a></li>
+    <li><a href="bundles.html" class="nav-link" data-t="bundles">Багц</a></li>
+    <li><a href="about.html" class="nav-link" data-t="about">Бидний тухай</a></li>
+    <li><a href="contact.html" class="nav-link" data-t="contact">Холбоо барих</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="nav-region-btn" onclick="showRegionSelector()" data-region-display>🇲🇳 MNT</button>
+    <button class="cart-btn" id="cartToggle">🛒<span class="cart-count">0</span></button>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html" class="nav-link" data-t="home">Нүүр</a>
+  <a href="shop.html" class="nav-link" data-t="shop">Дэлгүүр</a>
+  <a href="bundles.html" class="nav-link" data-t="bundles">Багц</a>
+  <a href="about.html" class="nav-link" data-t="about">Бидний тухай</a>
+  <a href="contact.html" class="nav-link" data-t="contact">Холбоо барих</a>
+</div>
+
+<main>
+  <!-- BUNDLES HERO -->
+  <div class="bundles-hero">
+    <div class="container">
+      <p class="section-sub" style="text-align:center;margin-bottom:12px;" data-t="bundles">Багц</p>
+      <h1 class="section-title" style="text-align:center;">ТУСГАЙ ХЯМДРАЛТ<br><span class="text-accent">БАГЦУУД</span></h1>
+      <p style="text-align:center;color:var(--text2);font-size:16px;margin-top:20px;max-width:500px;margin-left:auto;margin-right:auto;">Хэрэгцээндээ тохирсон багцаа сонгоод 15–25% хэмнэлт авна уу</p>
+    </div>
+  </div>
+
+  <!-- BUNDLES GRID -->
+  <div class="container">
+    <div class="bundles-grid" id="bundlesGrid"></div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <section style="padding:80px 0;background:var(--bg2);border-top:1px solid var(--border);">
+    <div class="container">
+      <p class="section-sub" style="text-align:center;margin-bottom:12px;">Хэрхэн ажилладаг вэ?</p>
+      <h2 class="section-title" style="text-align:center;margin-bottom:48px;">3 АЛХАМ<br><span class="text-accent">ХЯЛБАР</span></h2>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:32px;max-width:800px;margin:0 auto;">
+        <div style="text-align:center;">
+          <div style="font-size:48px;margin-bottom:16px;">📦</div>
+          <div style="font-family:var(--font-display);font-size:24px;margin-bottom:8px;color:var(--accent);">01</div>
+          <div style="font-size:14px;color:var(--text2);">Багцаа сонгоно уу</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-size:48px;margin-bottom:16px;">🛒</div>
+          <div style="font-family:var(--font-display);font-size:24px;margin-bottom:8px;color:var(--accent);">02</div>
+          <div style="font-size:14px;color:var(--text2);">Сагсанд нэмнэ</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-size:48px;margin-bottom:16px;">🚀</div>
+          <div style="font-family:var(--font-display);font-size:24px;margin-bottom:8px;color:var(--accent);">03</div>
+          <div style="font-size:14px;color:var(--text2);">Хурдан хүргэлт хүлээж авна</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- CART DRAWER -->
+<div id="cartOverlay"></div>
+<div id="cartDrawer">
+  <div class="cart-header">
+    <h2 data-t="cart">Сагс</h2>
+    <button class="cart-close-btn" id="cartClose">✕</button>
+  </div>
+  <div id="cartItemsList"></div>
+  <div class="cart-footer">
+    <div id="cartTotal"></div>
+    <div class="cart-actions">
+      <button class="btn-clear" id="clearCartBtn" data-t="removeAll">Бүгдийг устгах</button>
+      <button class="btn-checkout" data-t="checkout">Захиалах</button>
+    </div>
+  </div>
+</div>
+<div id="cartToast">
+  <div class="toast-msg"></div>
+  <div class="toast-name"></div>
+  <a href="javascript:void(0)" class="toast-link" onclick="document.getElementById('cartToggle').click()"></a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">FORMLAB</div>
+        <p class="footer-desc">Монголын анхны мэргэжлийн 3D хэвлэлийн филамент дэлгүүр.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Холбоос</div>
+        <div class="footer-links">
+          <a href="index.html">Нүүр</a>
+          <a href="shop.html">Дэлгүүр</a>
+          <a href="bundles.html">Багц</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Компани</div>
+        <div class="footer-links">
+          <a href="about.html">Бидний тухай</a>
+          <a href="contact.html">Холбоо барих</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Холбоо барих</div>
+        <div class="footer-links">
+          <a href="mailto:info@formlab.mn">info@formlab.mn</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2024 FormLab Mongolia.</span>
+      <span style="color:var(--accent);">FORMLAB</span>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+<script>
+  document.getElementById('hamburger').addEventListener('click', () => {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  });
+
+  const BUNDLES = [
+    {
+      id: 'b1',
+      icon: '🌟',
+      name: 'Эхлэгчийн Багц',
+      nameEn: 'Starter Bundle',
+      desc: '3D хэвлэлийг эхлэн суралцагчдад зориулсан хамгийн тохиромжтой багц. PLA-ийн хамгийн эрэлттэй өнгүүд.',
+      items: ['PLA Хар 1кг', 'PLA Цагаан 1кг', 'PLA Улаан 1кг', 'PLA Цэнхэр 1кг'],
+      productIds: [3, 2, 1, 4],
+      originalPrice: 180000,
+      price: 149000,
+      popular: true,
+    },
+    {
+      id: 'b2',
+      icon: '⚡',
+      name: 'Мэргэжилтний Багц',
+      nameEn: 'Pro Bundle',
+      desc: 'Туршлагатай хэрэглэгчдэд зориулсан өндөр чанарын материалуудын цуглуулга.',
+      items: ['PLA Pro Хар 1кг', 'PETG Тунгалаг 1кг', 'ABS Хар 1кг', 'TPU Хар 1кг', 'Нейлон PA12 1кг'],
+      productIds: [37, 11, 17, 21, 33],
+      originalPrice: 320000,
+      price: 259000,
+      popular: false,
+    },
+    {
+      id: 'b3',
+      icon: '🌈',
+      name: 'Өнгийн Багц',
+      nameEn: 'Rainbow Bundle',
+      desc: '10 өнгийн PLA цуглуулга. Уран бүтээлч, дизайнерт тохиромжтой.',
+      items: ['PLA Улаан', 'PLA Цагаан', 'PLA Хар', 'PLA Цэнхэр', 'PLA Ногоон', 'PLA Шар', 'PLA Ягаан', 'PLA Нил', 'PLA Улбар', 'PLA Мөнгөлөг'],
+      productIds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+      originalPrice: 450000,
+      price: 369000,
+      popular: false,
+    },
+    {
+      id: 'b4',
+      icon: '🔬',
+      name: 'Инженерийн Багц',
+      nameEn: 'Engineering Bundle',
+      desc: 'Инженерийн хэрэглээнд зориулсан техникийн өндөр шаардлагатай материалуудын багц.',
+      items: ['CF-PLA Нүүрс/PLA', 'CF-PETG Нүүрс/PETG', 'PC Поликарбонат', 'ASA UV тэсвэртэй', 'Нейлон CF'],
+      productIds: [53, 54, 49, 25, 36],
+      originalPrice: 500000,
+      price: 399000,
+      popular: false,
+    },
+    {
+      id: 'b5',
+      icon: '✨',
+      name: 'Тусгай Эффектийн Багц',
+      nameEn: 'Special FX Bundle',
+      desc: 'Гэрэлтдэг, өнгө өөрчлөгддөг, торхойлдог материалуудын эффект багц.',
+      items: ['Гэрэлтдэг ногоон', 'Гэрэлтдэг цэнхэр', 'Өнгө өөрчлөгддөг PLA', 'Торхойлдог алтан', 'PLA Silk Алтан'],
+      productIds: [43, 44, 46, 48, 60],
+      originalPrice: 400000,
+      price: 329000,
+      popular: true,
+    },
+    {
+      id: 'b6',
+      icon: '🌿',
+      name: 'Байгалийн Материалын Багц',
+      nameEn: 'Natural Bundle',
+      desc: 'Мод, гантиг харагдалтай нийлмэл материалуудын цуглуулга.',
+      items: ['Мод харагдалтай PLA', 'Гантиг харагдалтай PLA', 'Зэс нийлмэл', 'Гуулин нийлмэл'],
+      productIds: [29, 30, 31, 32],
+      originalPrice: 410000,
+      price: 330000,
+      popular: false,
+    },
+  ];
+
+  function renderBundles() {
+    const grid = document.getElementById('bundlesGrid');
+    if (!grid) return;
+    grid.innerHTML = BUNDLES.map((b, i) => `
+      <div class="bundle-card ${b.popular ? 'popular' : ''}" style="animation:fadeUp 0.5s ${i * 0.1}s ease both;">
+        <div class="bundle-header">
+          <div class="bundle-icon">${b.icon}</div>
+          <div class="bundle-name">${b.name}</div>
+          <div class="bundle-desc">${b.desc}</div>
+        </div>
+        <div class="bundle-body">
+          <ul class="bundle-items">
+            ${b.items.map(item => `<li>${item}</li>`).join('')}
+          </ul>
+        </div>
+        <div class="bundle-footer">
+          <div class="bundle-price">
+            <div class="original">${formatPrice(b.originalPrice)}</div>
+            <div class="discounted">${formatPrice(b.price)}</div>
+          </div>
+          <div>
+            <div class="bundle-save" style="margin-bottom:10px;">-${Math.round((1 - b.price / b.originalPrice) * 100)}%</div>
+            <button class="btn-primary" style="font-size:14px;padding:12px 20px;" onclick="addBundleToCart(${JSON.stringify(b.productIds)})">
+              <span data-t="addToCart">Сагсанд нэмэх</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function addBundleToCart(ids) {
+    ids.forEach(id => {
+      const p = PRODUCTS.find(p => p.id === id);
+      if (!p || !p.inStock) return;
+      const existing = cart.find(i => i.id === id);
+      if (existing) existing.qty++;
+      else cart.push({ id, qty: 1 });
+    });
+    saveCart();
+    const toast = document.getElementById('cartToast');
+    if (toast) {
+      toast.querySelector('.toast-msg').textContent = t('itemAdded');
+      toast.querySelector('.toast-name').textContent = ids.length + ' бүтээгдэхүүн нэмэгдлээ';
+      toast.querySelector('.toast-link').textContent = t('viewCart');
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3000);
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', renderBundles);
+</script>
+</body>
+</html>
